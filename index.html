@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Reps is the training app for orthopedic and sports medicine device sales: anatomy, instruments, a timed surgery case sim and interview prep.">
+<meta name="description" content="Reps is the training app for medical device sales: one core track for every rep, specialty add-ons starting with sports medicine, a timed surgery case sim and interview prep.">
 <meta property="og:title" content="Reps: be the rep the surgeon asks for">
-<meta property="og:description" content="Training for orthopedic and sports medicine device sales.">
+<meta property="og:description" content="One core track for every device rep, plus specialty add-ons. Sports medicine is live.">
 <meta property="og:image" content="icon-512.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
 <title>Reps | Training for orthopedic device sales</title>
@@ -187,6 +187,19 @@ p,h1,h2,h3,ul,ol,dl,dd,figure{margin:0}
 .cos{color:var(--on-d-3)}
 @media (max-width:980px){.course .sec-h,.toc,.anat figure,.anat-copy{grid-column:1/-1}.anat figure{max-width:300px}}
 @media (max-width:600px){.toc{columns:1}}
+.addons{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:24px;border-top:1px solid var(--rule-d);padding-top:56px}
+.addons-h{grid-column:1/span 4;display:flex;flex-direction:column;gap:14px}
+.addons-h h3{font-size:clamp(30px,3.4vw,46px);text-transform:uppercase}
+.addons-h p:last-child{color:var(--on-d-2)}
+.addon-list{grid-column:6/span 7;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.addon-list li{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--rule-d);border-radius:var(--r)}
+.addon-list li b{font-size:18px}
+.addon-list li .mono{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-d-3)}
+.addon-list li.live{border-color:var(--violet-lt)}
+.addon-list li.live .mono{color:var(--amber)}
+.addon-list li em{font-style:normal;font-size:14px;color:var(--on-d-2)}
+@media (max-width:980px){.addons-h,.addon-list{grid-column:1/-1}}
+@media (max-width:420px){.addon-list{grid-template-columns:1fr}}
 
 /* career */
 .career .grid{row-gap:48px;align-items:start}
@@ -303,9 +316,9 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
   <section class="hero">
     <div class="wrap grid">
       <div class="hero-copy">
-        <p class="mono">Training for orthopedic &amp; sports medicine device sales</p>
+        <p class="mono">Training for medical device sales &middot; Sports medicine add-on live</p>
         <h1 class="cond">Be the rep the surgeon <span>asks for.</span></h1>
-        <p class="lede">Reps teaches you the anatomy, the trays, the implants and the etiquette, then puts you through a full case day before you ever walk into an OR. Twelve modules on your phone, and nine cases where the clock is running.</p>
+        <p class="lede">Reps teaches you the anatomy, the trays, the implants and the etiquette, then puts you through a full case day before you ever walk into an OR. One core track of twelve modules for every rep, then specialty add-ons. Sports medicine is live, with nine cases where the clock is running.</p>
         <div class="ctas">
           <a class="btn go" href="#start">Start free <span class="arr">&rarr;</span></a>
           <a class="btn line" href="#sim">Run the first step</a>
@@ -370,7 +383,7 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
 
       <ul class="sim-notes">
         <li><span class="mono">Clock</span><span><b>A case day, not a quiz.</b>Arrival, room setup, the procedure steps and the paperwork after. Slow calls push you behind schedule.</span></li>
-        <li><span class="mono">Cases</span><span><b>Nine arthroscopic procedures.</b>Rotator cuff, Bankart, SLAP, biceps tenodesis, meniscus, ACL, hip labrum and ankle ligament work.</span></li>
+        <li><span class="mono">Cases</span><span><b>Nine arthroscopic procedures, in the sports medicine add-on.</b>Rotator cuff, Bankart, SLAP, biceps tenodesis, meniscus, ACL, hip labrum and ankle ligament work.</span></li>
         <li><span class="mono">Modes</span><span><b>Learn it, then test it.</b>Learn mode coaches you through. Test mode scores you, and a clean run earns a proficiency card.</span></li>
       </ul>
 
@@ -384,9 +397,9 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
   <section class="band course dark" id="course">
     <div class="wrap grid">
       <div class="sec-h">
-        <p class="num-tag mono"><span>02</span><span>The course</span><span>12 modules</span></p>
+        <p class="num-tag mono"><span>02</span><span>The core track</span><span>12 modules</span></p>
         <h2 class="cond">What the job assumes you already know.</h2>
-        <p>Short cards and a five-question quiz per lesson. Built to be done in the parking lot before a case.</p>
+        <p>Every rep takes the same core track: OR etiquette, compliance, anatomy, instruments, selling skills and the job hunt. Short cards and a quiz per module, built to be done in the parking lot before a case.</p>
       </div>
       <ol class="toc">
         <li class="free"><span class="mono">01</span>Basic anatomy</li>
@@ -402,6 +415,22 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
         <li><span class="mono">11</span>Your first year as an associate rep</li>
         <li><span class="mono">12</span>Your path in</li>
       </ol>
+
+      <div class="addons">
+        <div class="addons-h">
+          <p class="mono" style="color:var(--violet-lt)">Specialty add-ons</p>
+          <h3 class="cond">Then go deep in one specialty.</h3>
+          <p>Add-ons sit on top of the core track and ship one at a time. Sports medicine is live now. The rest each have a short primer in the app until their full add-on is built.</p>
+        </div>
+        <ul class="addon-list">
+          <li class="live"><b>Sports medicine</b><span class="mono">Live</span><em>Primer, 9 sim cases, anatomy explorer</em></li>
+          <li><b>Trauma</b><span class="mono">Next up</span><em>Primer in the app</em></li>
+          <li><b>Total joint</b><span class="mono">Planned</span><em>Primer in the app</em></li>
+          <li><b>Spine</b><span class="mono">Planned</span><em>Primer in the app</em></li>
+          <li><b>Neuro</b><span class="mono">Planned</span><em>Primer in the app</em></li>
+          <li><b>Cardio</b><span class="mono">Planned</span><em>Primer in the app</em></li>
+        </ul>
+      </div>
 
       <div class="anat">
         <figure><div class="phone"><img src="shot-anatomy.jpg" alt="Shoulder anatomy plate with tappable markers" width="585" height="1266"></div></figure>
@@ -466,7 +495,7 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
           <h3>Pro</h3>
           <div class="price"><b id="pro-price">$199</b><span id="pro-per">/ year</span></div>
           <p class="note" id="pro-note">About $16.58 a month. Or $29 monthly.</p>
-          <ul><li>Everything unlocked</li><li>All 12 modules and quizzes</li><li>All 9 surgery sims and proficiency cards</li><li>Practice, review and readiness score</li><li>Career tools</li></ul>
+          <ul><li>Everything unlocked</li><li>The full 12-module core track</li><li>Specialty add-ons as they ship</li><li>All 9 sports medicine sims and proficiency cards</li><li>Practice, review and readiness score</li><li>Career tools</li></ul>
           <a class="btn go" href="#start" id="pro-cta">Get Pro yearly</a>
         </div>
         <div class="plan">
@@ -516,7 +545,7 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
       </div>
       <div class="qa">
         <details><summary>Do I need a medical background?</summary><p>No. Module one starts with the anatomy and vocabulary, and everything builds from there. Plenty of strong reps came from sales, sports or the military.</p></details>
-        <details><summary>Is it only sports medicine?</summary><p>The course covers orthopedics broadly: trauma, joints, fracture classification and the major companies' product lines. The surgery sim focuses on arthroscopic sports medicine cases, where many new reps start.</p></details>
+        <details><summary>Is it only sports medicine?</summary><p>No. Everyone starts with the same core track: OR etiquette, compliance, anatomy, instruments, product knowledge across 10 companies, selling skills and the job hunt. Specialty add-ons go on top and ship one at a time. Sports medicine is live, with all nine surgery sim cases. Trauma is next, then total joint, spine, neuro and cardio, and each already has a short primer in the app.</p></details>
         <details><summary>Can I cancel Pro?</summary><p>Yes. Pro is a subscription, monthly or yearly, and you can cancel any time. You keep access until the end of the period you paid for.</p></details>
         <details><summary>What do I get with a mentor?</summary><p>Pro + Mentor pairs you with a current or former orthopedic rep, vetted by us. You get two 30-minute calls a month, help with your résumé and interviews, and mock case coverage so you can practice a case with someone who has done the job.</p></details>
         <details><summary>How does Reps for Teams work?</summary><p>Managers assign learning paths, add modules on their own products and track every rep's progress, quiz scores, sim results and readiness from one dashboard. Teams start at 5 seats, and one team can pilot it free for 30 days.</p></details>
