@@ -527,6 +527,7 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
         <p>Assign paths, add your own product modules, and see every new rep's quiz scores, sim results and readiness on one dashboard. We'll set up a free 30-day pilot for one team.</p>
       </div>
       <form id="dm" novalidate>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <label for="dm-name"><span class="mono">Your name</span><input id="dm-name" autocomplete="name" required></label>
         <label for="dm-email"><span class="mono">Work email</span><input id="dm-email" type="email" autocomplete="email" required></label>
         <label for="dm-co"><span class="mono">Company</span><input id="dm-co" autocomplete="organization" required></label>
@@ -558,6 +559,7 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
     <div class="wrap grid">
       <h2 class="cond">First case is <span>07:30.</span> Be ready.</h2>
       <form id="wl" novalidate>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <label class="mono" for="wl-email">Get the free preview</label>
         <div class="frow"><input id="wl-email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn go" type="submit">Join</button></div>
         <p class="msg" id="wl-msg" role="status"></p>
@@ -610,16 +612,48 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
   }
   by.addEventListener('click',function(){bill(true)}); bm.addEventListener('click',function(){bill(false)});
 
+  // Leads and analytics go to the REPS Supabase project. The publishable key is meant to be public:
+  // the database only lets this key INSERT into leads and events, never read them.
+  var SB='https://qycjdtxvsustueviqmkn.supabase.co/rest/v1/', KEY='sb_publishable_hOu-unn5e50VF3LEh-XyZw_Xz8ChoJO';
+  function store(k,v){ try{ if(v===undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k,v); }catch(_){ return null; } }
+  function vid(){ var v=null; try{ v=localStorage.getItem('reps_vid'); if(!v){ v=Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem('reps_vid',v); } }catch(_){}
+    return v || (vid.mem=vid.mem||Math.random().toString(36).slice(2)); }
+  var q=new URLSearchParams(location.search);
+  ['utm_source','utm_medium','utm_campaign'].forEach(function(k){ if(q.get(k)) store(k,q.get(k).slice(0,100)); });
+  if(document.referrer && document.referrer.indexOf(location.host)<0 && !store('ref')) store('ref',document.referrer.slice(0,500));
+  var w=window.innerWidth, ctx={ visitor:vid(), referrer:store('ref')||null, utm_source:store('utm_source'), utm_medium:store('utm_medium'), utm_campaign:store('utm_campaign') };
+  function post(table,row){
+    return fetch(SB+table,{ method:'POST', keepalive:true,
+      headers:{ apikey:KEY, 'Content-Type':'application/json', Prefer:'return=minimal' },
+      body:JSON.stringify(Object.assign({},ctx,row)) }).then(function(r){ if(!r.ok) throw new Error('save failed '+r.status); });
+  }
+  function track(event,label){ post('events',{ event:event, label:label?String(label).slice(0,80):null, path:location.pathname+location.hash, device:w<700?'mobile':w<1100?'tablet':'desktop' }).catch(function(e){ console.warn('[reps] analytics',e.message); }); }
+  track('pageview');
+  var interest=null;
+  document.addEventListener('click',function(e){ var a=e.target.closest('a.btn'); if(!a) return;
+    var label=a.textContent.replace(/\s+/g,' ').replace('→','').trim(); track('cta_click',label);
+    if(a.getAttribute('href')==='#start') interest=label; });
+
   var EM=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function busy(f,on){ var b=f.querySelector('button[type=submit]'); b.disabled=on; b.style.opacity=on?.6:''; }
   var dm=document.getElementById('dm'), dmm=document.getElementById('dm-msg');
   dm.addEventListener('submit',function(e){ e.preventDefault();
-    var n=document.getElementById('dm-name').value.trim(), m=document.getElementById('dm-email').value.trim(), c=document.getElementById('dm-co').value.trim();
+    if(dm.querySelector('[name=website]').value) return;
+    var n=document.getElementById('dm-name').value.trim(), m=document.getElementById('dm-email').value.trim(), c=document.getElementById('dm-co').value.trim(), sz=document.getElementById('dm-size').value;
     if(!n||!c||!EM.test(m)){ dmm.textContent='Fill in your name, work email and company.'; return; }
-    dmm.textContent='Thanks, '+n+'. This is a preview of the site, so demo requests are not sent yet.'; dm.reset(); });
+    busy(dm,true); dmm.textContent='Sending…';
+    post('leads',{ kind:'demo', email:m.slice(0,254), name:n.slice(0,120), company:c.slice(0,160), team_size:sz }).then(function(){
+      track('demo_request',sz); dmm.textContent='Thanks, '+n+'. We’ll email '+m+' to set up your demo and a free 30-day pilot.'; dm.reset();
+    }).catch(function(){ dmm.textContent='That didn’t send. Check your connection and try again.'; }).then(function(){ busy(dm,false); }); });
   var wl=document.getElementById('wl'), em=document.getElementById('wl-email'), wm=document.getElementById('wl-msg');
   wl.addEventListener('submit',function(e){ e.preventDefault();
-    if(!EM.test(em.value.trim())){ wm.textContent='Enter an email address like you@example.com.'; em.focus(); return; }
-    wm.textContent='Thanks! This is a preview of the site, so sign-ups are not saved yet.'; em.value=''; });
+    if(wl.querySelector('[name=website]').value) return;
+    var m=em.value.trim();
+    if(!EM.test(m)){ wm.textContent='Enter an email address like you@example.com.'; em.focus(); return; }
+    busy(wl,true); wm.textContent='Saving…';
+    post('leads',{ kind:'waitlist', email:m.slice(0,254) }).then(function(){
+      track('signup',interest||'Join'); wm.textContent='You’re on the list. We’ll email '+m+' when the free preview opens.'; em.value='';
+    }).catch(function(){ wm.textContent='That didn’t save. Check your connection and try again.'; }).then(function(){ busy(wl,false); }); });
 })();
 </script>
 
