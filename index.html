@@ -504,7 +504,7 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
           <div class="price"><b>$99</b><span>/ month</span></div>
           <p class="note">Pro, plus a rep in your corner.</p>
           <ul><li>Everything in Pro</li><li>Two 30-minute calls a month with a vetted current or former ortho rep</li><li>Résumé and interview prep</li><li>Mock case coverage</li></ul>
-          <a class="btn line" href="#start">Get a mentor</a>
+          <a class="btn line" href="#start" id="mentor-cta">Get a mentor</a>
         </div>
         <div class="plan">
           <div class="tag"><span class="mono">For companies</span></div>
@@ -546,7 +546,7 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
       <div class="qa">
         <details><summary>Do I need a medical background?</summary><p>No. Module one starts with the anatomy and vocabulary, and everything builds from there. Plenty of strong reps came from sales, sports or the military.</p></details>
         <details><summary>Is it only sports medicine?</summary><p>No. Everyone starts with the same core track: OR etiquette, compliance, anatomy, instruments, product knowledge across 10 companies, selling skills and the job hunt. Specialty add-ons go on top and ship one at a time. Sports medicine is live, with all nine surgery sim cases, and trauma is live, with four fracture cases. Total joint is being built now, then spine. Neuro and cardio each already have a short primer in the app.</p></details>
-        <details><summary>Can I cancel Pro?</summary><p>Yes. Pro is a subscription, monthly or yearly, and you can cancel any time. You keep access until the end of the period you paid for.</p></details>
+        <details><summary>Can I cancel Pro?</summary><p>Yes. Pro is a subscription, monthly or yearly, and you can cancel any time. You keep access until the end of the period you paid for.<a id="manage-plan" href="#" hidden> Manage or cancel your plan.</a></p></details>
         <details><summary>What do I get with a mentor?</summary><p>Pro + Mentor pairs you with a current or former orthopedic rep, vetted by us. You get two 30-minute calls a month, help with your résumé and interviews, and mock case coverage so you can practice a case with someone who has done the job.</p></details>
         <details><summary>How does Reps for Teams work?</summary><p>Managers assign learning paths, add modules on their own products and track every rep's progress, quiz scores, sim results and readiness from one dashboard. Teams start at 5 seats, and one team can pilot it free for 30 days.</p></details>
         <details><summary>Is Reps affiliated with a device company?</summary><p>No. Reps is independent. The product knowledge module teaches you about the major manufacturers so you can talk about any of them.</p></details>
@@ -573,6 +573,7 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
     <nav class="mono" aria-label="Footer"><a href="#sim">The sim</a><a href="#pricing">Pricing</a><a href="#teams">Teams</a><a href="#faq">FAQ</a></nav>
   </div>
 </footer>
+<script src="payments.js" defer></script>
 
 <script>
 (function(){
