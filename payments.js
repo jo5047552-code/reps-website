@@ -1,7 +1,7 @@
 /* Reps checkout: Stripe Payment Links.
    Paste each link from Stripe (Dashboard > Payment Links > Copy link) between the quotes below.
    While a link is empty, its button keeps pointing at the free-preview sign-up, so the site never shows a broken checkout.
-   Set every Payment Link's "After payment" redirect to https://jo5047552-code.github.io/reps-website/thanks.html?plan=<key>
+   Set every Payment Link's "After payment" redirect to https://repsortho.com/thanks.html?plan=<key>
    (key = pro-yearly, pro-monthly or mentor). See PAYMENTS.md. */
 var REPS_PAY = {
   proYearly:  '',   // Pro, $199 / year
