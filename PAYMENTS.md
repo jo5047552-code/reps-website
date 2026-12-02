@@ -7,7 +7,7 @@ Teams stays on **Book a demo** (no checkout). Free stays on the free-preview sig
 ## What you do in Stripe (about 20 minutes)
 
 1. **Create the account** at https://dashboard.stripe.com/register using the business email. Leave it in **Test mode** (toggle at the top right) for steps 2 to 5.
-2. **Business details**: Settings > Business > Public details. Business name "Reps", support email, and the website URL `https://jo5047552-code.github.io/reps-website/`. Statement descriptor: `REPS TRAINING`. Then Settings > Customer emails: turn on **Successful payments** so buyers get the receipt the thanks page mentions.
+2. **Business details**: Settings > Business > Public details. Business name "Reps", support email, and the website URL `https://repsortho.com/`. Statement descriptor: `REPS TRAINING`. Then Settings > Customer emails: turn on **Successful payments** so buyers get the receipt the thanks page mentions.
 3. **Create the products** (Product catalog > Add product). Pick **Recurring** pricing for each:
 
    | Product name | Price | Billing period | Key |
@@ -19,7 +19,7 @@ Teams stays on **Book a demo** (no checkout). Free stays on the free-preview sig
 4. **Create one Payment Link per price** (Payment Links > New). For each one:
    - Select the product and price from the table.
    - Under **After payment**, choose *Don't show confirmation page* and redirect to
-     `https://jo5047552-code.github.io/reps-website/thanks.html?plan=KEY` (use the key from the table).
+     `https://repsortho.com/thanks.html?plan=KEY` (use the key from the table).
    - Turn on **Collect customers' names** and leave quantity adjustment **off**.
    - Optional: turn on **Allow promotion codes** if you plan to run launch codes.
    - Click **Create link**, then **Copy**. The link looks like `https://buy.stripe.com/test_...`.
