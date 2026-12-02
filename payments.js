@@ -4,7 +4,7 @@
    Set every Payment Link's "After payment" redirect to https://repsortho.com/thanks.html?plan=<key>
    (key = pro-yearly, pro-monthly or mentor). See PAYMENTS.md. */
 var REPS_PAY = {
-  proYearly:  'https://buy.stripe.com/28EeVc20I9aufHi3Z23Je01',   // Pro, $199 / year
+  proYearly:  'https://buy.stripe.com/7sYfZg6gYcmGamYanq3Je03',   // Pro, $199 / year
   proMonthly: 'https://buy.stripe.com/bJeeVc6gYbiCfHigLO3Je00',   // Pro, $29 / month
   mentor:     'https://buy.stripe.com/6oU5kC9tabiCgLm3Z23Je02',   // Pro + Mentor, $99 / month
   portal:     ''    // Stripe customer portal login link (manage or cancel a plan)
