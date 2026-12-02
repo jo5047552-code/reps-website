@@ -311,7 +311,7 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
       <a href="#pricing">Pricing</a>
       <a href="#teams">Teams</a>
     </nav>
-    <a class="btn go" href="#start">Start free</a>
+    <a class="btn go" href="https://app.repsortho.com/">Start free</a>
   </div>
 </header>
 
@@ -325,7 +325,7 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
         <p class="lede"><b>How to get into medical device sales with no experience: learn the trays, run the case, win the panel.</b> Reps teaches you the anatomy, the implants and the etiquette, then walks you through every interview round. One core track of twelve modules for every rep, then specialty add-ons, with eighteen cases where the clock is running.</p>
         <p class="proof mono"><span>30-60-90 plan builder</span><span>Brag book</span><span>Case coach</span><span>5 interview rounds</span></p>
         <div class="ctas">
-          <a class="btn go" href="#start">Start free <span class="arr">&rarr;</span></a>
+          <a class="btn go" href="https://app.repsortho.com/">Start free <span class="arr">&rarr;</span></a>
           <a class="btn line" href="#sim">Run the first step</a>
         </div>
         <div class="board">
@@ -493,7 +493,7 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
           <div class="price"><b>$0</b><span>forever</span></div>
           <p class="note">See if the work fits you.</p>
           <ul><li>The first module: Basic anatomy</li><li>One full surgery sim case</li><li>Daily streaks</li></ul>
-          <a class="btn line" href="#start">Start free</a>
+          <a class="btn line" href="https://app.repsortho.com/">Start free</a>
         </div>
         <div class="plan pick">
           <div class="tag"><span class="mono">Best value</span></div>
@@ -565,7 +565,8 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
       <h2 class="cond">First case is <span>07:30.</span> Be ready.</h2>
       <form id="wl" novalidate>
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <label class="mono" for="wl-email">Get the free preview</label>
+        <a class="btn go" href="https://app.repsortho.com/">Start free in your browser <span class="arr">&rarr;</span></a>
+        <label class="mono" for="wl-email">Or get new modules by email</label>
         <div class="frow"><input id="wl-email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn go" type="submit">Join</button></div>
         <p class="msg" id="wl-msg" role="status"></p>
       </form>
@@ -577,7 +578,7 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
   <div class="wrap">
     <a class="mark" href="#top"><img src="icon-180.png" alt="" width="26" height="26">Reps</a>
     <p>Reps by Repsortho is an independent training product. It is not affiliated with or endorsed by any medical device manufacturer named in the course. Company and product names belong to their owners.</p>
-    <nav class="mono" aria-label="Footer"><a href="#sim">The sim</a><a href="#pricing">Pricing</a><a href="#teams">Teams</a><a href="#faq">FAQ</a></nav>
+    <nav class="mono" aria-label="Footer"><a href="#sim">The sim</a><a href="#pricing">Pricing</a><a href="#teams">Teams</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
   </div>
 </footer>
 <script src="payments.js" defer></script>
@@ -658,7 +659,7 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
     if(!EM.test(m)){ wm.textContent='Enter an email address like you@example.com.'; em.focus(); return; }
     busy(wl,true); wm.textContent='Saving…';
     post('leads',{ kind:'waitlist', email:m.slice(0,254) }).then(function(){
-      track('signup',interest||'Join'); wm.textContent='You’re on the list. We’ll email '+m+' when the free preview opens.'; em.value='';
+      track('signup',interest||'Join'); wm.textContent='You’re on the list. We’ll email '+m+' when new modules ship.'; em.value='';
     }).catch(function(){ wm.textContent='That didn’t save. Check your connection and try again.'; }).then(function(){ busy(wl,false); }); });
 })();
 </script>

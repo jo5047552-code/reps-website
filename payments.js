@@ -1,8 +1,9 @@
 /* Reps checkout: Stripe Payment Links.
    Paste each link from Stripe (Dashboard > Payment Links > Copy link) between the quotes below.
    While a link is empty, its button keeps pointing at the free-preview sign-up, so the site never shows a broken checkout.
-   Set every Payment Link's "After payment" redirect to https://repsortho.com/thanks.html?plan=<key>
-   (key = pro-yearly, pro-monthly or mentor). See PAYMENTS.md. */
+   Each Payment Link's "After payment" redirect goes to the app with its unlock code:
+   https://app.repsortho.com/#unlock=<CODE> (see pwa/README.md in the private reps-app repo).
+   thanks.html stays as a fallback page. */
 var REPS_PAY = {
   proYearly:  'https://buy.stripe.com/28EeVc20I9aufHi3Z23Je01',   // Pro, $199 / year
   proMonthly: 'https://buy.stripe.com/bJeeVc6gYbiCfHigLO3Je00',   // Pro, $29 / month
