@@ -5,7 +5,7 @@
    (key = pro-yearly, pro-monthly or mentor). See PAYMENTS.md. */
 var REPS_PAY = {
   proYearly:  '',   // Pro, $199 / year
-  proMonthly: '',   // Pro, $29 / month
+  proMonthly: 'https://buy.stripe.com/bJeeVc6gYbiCfHigLO3Je00',   // Pro, $29 / month
   mentor:     '',   // Pro + Mentor, $99 / month
   portal:     ''    // Stripe customer portal login link (manage or cancel a plan)
 };
