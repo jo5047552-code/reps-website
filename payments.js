@@ -8,7 +8,7 @@ var REPS_PAY = {
   proYearly:  'https://buy.stripe.com/7sYfZg6gYcmGamYanq3Je03',   // Pro, $199 / year
   proMonthly: 'https://buy.stripe.com/bJeeVc6gYbiCfHigLO3Je00',   // Pro, $29 / month
   mentor:     'https://buy.stripe.com/6oU5kC9tabiCgLm3Z23Je02',   // Pro + Mentor, $99 / month
-  portal:     ''    // Stripe customer portal login link (manage or cancel a plan)
+  portal:     'https://billing.stripe.com/p/login/bJeeVc6gYbiCfHigLO3Je00'    // Stripe customer portal login link (manage or cancel a plan)
 };
 
 (function(){
