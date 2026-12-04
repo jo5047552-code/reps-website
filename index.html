@@ -17,143 +17,103 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-/* Layout: 12-column grid on a ruled "preference card" system. Night-navy and sterile-paper bands alternate;
-   condensed Archivo for headlines, Plex Mono for the field labels a rep reads all day (CASE, OR, REF, TIME).
-   Violet is the one accent: primary action, active state, the odd highlight. Corners stay nearly square. */
+/* Calm layout: one idea per section, lots of space, one primary action ("Start free").
+   Night-navy and sterile-paper bands alternate; condensed Archivo for headlines, Plex Mono only for small labels.
+   Violet-to-magenta is the action color, emerald marks what's included, amber is a rare accent. */
 :root{
   --navy:#0B1433; --navy-2:#101A40; --navy-3:#17224F; --rule-d:#25315F; --on-d:#F3F4FB; --on-d-2:#AEB8DE; --on-d-3:#7E89B4;
-  --paper:#EEF0F6; --paper-2:#E3E6EF; --card:#FFFFFF; --ink:#0D1530; --ink-2:#4A5373; --rule-l:#C9CEDD;
+  --paper:#EEF0F6; --card:#FFFFFF; --ink:#0D1530; --ink-2:#4A5373; --rule-l:#D5D9E5;
   --violet:#5B3CF5; --violet-ink:#4126D9; --violet-lt:#A99CFF; --magenta:#D02A7A; --amber:#FFB020; --emerald:#0E9F6E; --red:#C62839;
   --cta:linear-gradient(100deg,#5B3CF5 0%,#8F35E8 60%,#D02A7A 100%);
   --display:'Archivo','Arial Narrow',system-ui,sans-serif;
   --body:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
-  --r:4px;
+  --r:6px;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
-body{margin:0;background:var(--navy);color:var(--on-d);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--navy);color:var(--on-d);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--navy)}
 img{max-width:100%;display:block}
 a{color:inherit}
-p,h1,h2,h3,ul,ol,dl,dd,figure{margin:0}
+p,h1,h2,h3,ul,ol,figure{margin:0}
 :focus-visible{outline:2px solid var(--violet-lt);outline-offset:3px}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
-.mono{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
-.cond{font-family:var(--display);font-stretch:72%;font-weight:800;letter-spacing:-.01em;line-height:.92;text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--violet-lt)}
+.paper .eyebrow{color:var(--violet-ink)}
+.cond{font-family:var(--display);font-stretch:75%;font-weight:800;letter-spacing:-.01em;line-height:.98;text-wrap:balance}
 .paper{background:var(--paper);color:var(--ink)}
-.paper .mono{color:var(--ink-2)}
-.band{padding-block:112px}
-@media (max-width:760px){.band{padding-block:72px}}
+.band{padding-block:128px}
+@media (max-width:760px){.band{padding-block:88px}}
+.sec-h{display:flex;flex-direction:column;gap:16px;max-width:640px;margin-bottom:56px}
+.sec-h.center{margin-inline:auto;text-align:center;align-items:center}
+.sec-h h2{font-size:clamp(38px,4.6vw,60px);text-transform:uppercase}
+.sec-h p{font-size:19px;color:var(--on-d-2);max-width:34em}
+.paper .sec-h p{color:var(--ink-2)}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:var(--r);font:700 16px var(--body);text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:background-position .4s,border-color .2s,color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:var(--r);font:700 16px var(--body);text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:background-position .4s,border-color .2s,color .2s}
 .btn.go{background:var(--cta);background-size:160% 100%;color:#fff}
 .btn.go:hover{background-position:100% 0}
 .btn.line{border-color:currentColor;background:transparent}
 .btn.line:hover{color:var(--violet-lt)}
 .paper .btn.line:hover{color:var(--violet-ink)}
+.btn.big{min-height:58px;padding:0 32px;font-size:18px}
 .btn .arr{font-family:var(--mono);font-weight:500}
+.textlink{color:var(--on-d-2);text-decoration:underline;text-underline-offset:4px}
+.textlink:hover{color:#fff}
 
 /* header */
-.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);border-bottom:1px solid var(--rule-d)}
-.hdr .wrap{display:flex;align-items:center;gap:28px;min-height:64px}
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,20,51,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule-d)}
+.hdr .wrap{display:flex;align-items:center;gap:32px;min-height:64px}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px var(--display);font-stretch:125%;letter-spacing:-.01em}
 .mark img{width:32px;height:32px;border-radius:7px}
-.hdr nav{display:flex;gap:28px;margin-left:auto}
+.hdr nav{display:flex;gap:32px;margin-left:auto;font-size:15px}
 .hdr nav a{text-decoration:none;color:var(--on-d-2)}
 .hdr nav a:hover{color:#fff}
-.hdr .btn{min-height:40px;padding:0 16px;font-size:14px}
-@media (max-width:900px){.hdr nav{display:none}.hdr .btn{margin-left:auto}}
+.hdr .btn{min-height:40px;padding:0 18px;font-size:14px}
+@media (max-width:820px){.hdr nav{display:none}.hdr .btn{margin-left:auto}}
 
 /* hero */
-.hero{padding-block:64px 0;border-bottom:1px solid var(--rule-d)}
-.hero .grid{align-items:start}
-.hero-copy{grid-column:1/span 6;padding-top:24px;display:flex;flex-direction:column;gap:28px}
-.hero-copy .mono{color:var(--violet-lt)}
-.hero h1{font-size:clamp(40px,5.4vw,78px);text-transform:uppercase}
-.hero .sub{font-size:clamp(26px,2.8vw,38px);text-transform:uppercase;color:var(--on-d);line-height:1}
-.hero .proof{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--on-d-2);font-size:13px}
-.hero .proof span::before{content:"\2713\00a0";color:var(--amber,#f5b544)}
+.hero{padding-block:96px 112px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:64px;align-items:center}
+.hero-copy{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.hero h1{font-size:clamp(40px,5.2vw,68px);text-transform:uppercase}
 .hero h1 span{color:var(--violet-lt)}
-.lede{font-size:clamp(18px,1.7vw,20px);color:var(--on-d-2);max-width:31em}
-.ctas{display:flex;flex-wrap:wrap;gap:12px}
-.board{margin-top:20px;border-top:1px solid var(--rule-d)}
-.board caption{caption-side:top;text-align:left;padding:14px 0 10px;color:var(--on-d-3)}
-.board table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px}
-.board td{padding:11px 12px 11px 0;border-bottom:1px solid var(--rule-d);vertical-align:top;color:var(--on-d-2)}
-.board td:first-child{color:var(--amber);font-weight:600;width:64px;font-variant-numeric:tabular-nums}
-.board td.proc{color:var(--on-d)}
-.board td:last-child{text-align:right;white-space:nowrap}
-.hero-shots{grid-column:8/span 5;position:relative;height:640px}
-.phone{position:absolute;width:290px;border-radius:38px;padding:9px;background:#02040F;box-shadow:0 0 0 1px #2A3566,0 30px 60px -24px rgba(0,0,0,.8)}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--on-d-2);max-width:30em}
+.lede b{color:var(--on-d);font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:8px}
+.fine{font-size:14px;color:var(--on-d-3)}
+.hero-shot{justify-self:center}
+.phone{width:290px;border-radius:38px;padding:9px;background:#02040F;box-shadow:0 0 0 1px #2A3566,0 40px 80px -30px rgba(0,0,0,.85)}
 .phone img{border-radius:30px;width:100%;height:auto}
-.hero-shots .back{right:0;top:0;opacity:.9}
-.hero-shots .front{left:0;top:90px}
-.callout{position:absolute;right:calc(100% - 4px);display:flex;flex-direction:row-reverse;align-items:center;gap:10px;color:var(--on-d-2);white-space:nowrap}
-.callout::before{content:"";width:40px;height:1px;background:var(--amber)}
-.callout b{color:var(--amber);font-weight:600}
-.c1{top:470px}
-.c2{top:255px}
-@media (max-width:1100px){.c1,.c2{display:none}}
-@media (max-width:980px){
-  .hero-copy{grid-column:1/-1}
-  .hero-shots{grid-column:1/-1;height:560px;margin-top:48px;max-width:560px;width:100%;justify-self:center}
-  .phone{width:250px}
-}
-@media (max-width:520px){
-  .hero-shots{height:470px}
-  .phone{width:min(210px,56vw)}
-  .hero-shots .front{top:70px}
-  .board td:last-child{display:none}
+@media (max-width:900px){
+  .hero{padding-block:64px 88px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:56px}
+  .phone{width:min(260px,70vw)}
 }
 
-/* numbers */
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--rule-d)}
-.facts div{padding:28px 24px 30px;border-left:1px solid var(--rule-d);display:flex;flex-direction:column;gap:8px}
-.facts div:first-child{border-left:0;padding-left:0}
-.facts b{font:800 clamp(48px,6vw,76px)/.9 var(--display);font-stretch:72%;font-variant-numeric:tabular-nums}
-.facts .mono{color:var(--on-d-3)}
-@media (max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0;padding-left:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--rule-d)}}
+/* how it works */
+.how{border-top:1px solid var(--rule-d)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;list-style:none;padding:0}
+.pillars li{display:flex;flex-direction:column;gap:12px}
+.pillars .n{font:600 14px var(--mono);color:var(--amber)}
+.pillars h3{font:800 30px/1.05 var(--display);font-stretch:80%;text-transform:uppercase}
+.pillars p{color:var(--on-d-2)}
+@media (max-width:860px){.pillars{grid-template-columns:minmax(0,1fr);gap:40px}}
 
-/* section heads */
-.sec-h{grid-column:1/span 5;display:flex;flex-direction:column;gap:20px}
-.sec-h h2{font-size:clamp(44px,5.6vw,78px);text-transform:uppercase}
-.sec-h p{font-size:18px;max-width:30em}
-.paper .sec-h p{color:var(--ink-2)}
-.dark .sec-h p{color:var(--on-d-2)}
-.num-tag{display:flex;gap:14px;align-items:baseline;border-top:2px solid currentColor;padding-top:10px}
-.num-tag span:last-child{margin-left:auto}
-@media (max-width:560px){.num-tag span:last-child{display:none}}
-
-/* sim */
-.sim .grid{row-gap:56px}
-.sim .sec-h{grid-column:1/span 5}
-.sim-demo{grid-column:7/span 6}
-.sim-notes{grid-column:1/span 5;display:flex;flex-direction:column;border-top:1px solid var(--rule-l)}
-.sim-notes li{list-style:none;display:grid;grid-template-columns:88px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule-l);font-size:16px;color:var(--ink-2)}
-.sim-notes li b{color:var(--ink);display:block;font-size:17px}
-.sim-notes{padding:0}
-.sim-shots{grid-column:7/span 6;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.sim-shots figure{display:flex;flex-direction:column;gap:10px}
-.sim-shots .phone{position:static;width:100%;max-width:280px;box-shadow:0 24px 48px -28px rgba(13,21,48,.6)}
-.sim-shots figure:nth-child(2){margin-top:64px}
-.sim-shots figcaption{color:var(--ink-2)}
-@media (max-width:980px){.sim .sec-h,.sim-demo,.sim-notes,.sim-shots{grid-column:1/-1}}
-
-.case{background:var(--card);border:1px solid var(--rule-l);border-radius:var(--r);box-shadow:0 1px 0 var(--rule-l),0 30px 60px -40px rgba(13,21,48,.45)}
-.case-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:18px 20px 14px;border-bottom:1px solid var(--rule-l)}
-.case-top .mono{color:var(--ink-2)}
+/* sim demo */
+.case{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--rule-l);border-radius:10px;overflow:hidden;box-shadow:0 40px 80px -50px rgba(13,21,48,.5)}
+.case-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:18px 22px 14px;border-bottom:1px solid var(--rule-l)}
+.case-top .mono{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
 .case-top h3{font:800 26px/1 var(--display);font-stretch:85%;margin-top:6px}
 .clock{font:600 30px/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .sched{display:block;margin-top:6px;text-align:right;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--emerald)}
 .sched.late{color:var(--red)}
-.scene{padding:16px 20px;background:var(--navy);color:var(--on-d);font-size:17px;line-height:1.45}
-.scene .mono{color:var(--on-d-3);display:block;margin-bottom:6px}
-.opts{display:flex;flex-direction:column;padding:16px 20px 20px;gap:8px}
-.opts .q{font-weight:700;margin-bottom:4px}
+.scene{padding:18px 22px;background:var(--navy);color:var(--on-d);font-size:17px;line-height:1.45}
+.scene .mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--on-d-3);display:block;margin-bottom:6px}
+.opts{display:flex;flex-direction:column;padding:18px 22px 22px;gap:10px}
 .opt{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;text-align:left;width:100%;font:500 16px/1.4 var(--body);color:var(--ink);background:var(--card);border:1px solid var(--rule-l);border-radius:var(--r);padding:12px 14px;cursor:pointer;transition:border-color .15s,background .15s}
 .opt .k{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink-2);padding-top:1px}
 .opt:not(:disabled):hover{border-color:var(--violet);background:#F6F4FF}
@@ -161,7 +121,7 @@ p,h1,h2,h3,ul,ol,dl,dd,figure{margin:0}
 .opt.right{border-color:var(--emerald);background:#EAF7F1}
 .opt.wrong{border-color:var(--red);background:#FCEDEF}
 .opt.dim{opacity:.45}
-.fb{border-top:1px solid var(--rule-l);padding:16px 20px 18px;display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--ink-2)}
+.fb{border-top:1px solid var(--rule-l);padding:16px 22px 20px;display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--ink-2)}
 .fb[hidden]{display:none}
 .fb h4{margin:0;font:800 20px/1.1 var(--display);font-stretch:85%;color:var(--ink);display:flex;gap:10px;align-items:center}
 .fb h4 .pen{font:600 12px var(--mono);color:#fff;background:var(--red);padding:3px 8px;border-radius:3px}
@@ -169,132 +129,75 @@ p,h1,h2,h3,ul,ol,dl,dd,figure{margin:0}
 .tip{border-left:2px solid var(--violet);padding:2px 0 2px 12px;color:var(--ink)}
 .tip b{color:var(--violet-ink)}
 .again{align-self:flex-start;font:600 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--violet-ink);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
-
-/* course */
-.course .grid{row-gap:56px}
-.course .sec-h{grid-column:1/span 4}
-.toc{grid-column:6/span 7;list-style:none;padding:0;columns:2;column-gap:32px;border-top:2px solid var(--on-d)}
-.toc li{break-inside:avoid;display:grid;grid-template-columns:44px 1fr;gap:8px;padding:14px 0;border-bottom:1px solid var(--rule-d);font-size:18px;font-weight:600}
-.toc li .mono{color:var(--violet-lt);padding-top:4px}
-.toc li.free{color:#fff}
-.toc li.free::after{content:"Free";grid-column:2;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
-.anat{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:32px;align-items:center;border-top:1px solid var(--rule-d);padding-top:56px}
-.anat figure{grid-column:1/span 4}
-.anat .phone{position:static;width:100%;max-width:300px}
-.anat-copy{grid-column:6/span 7;display:flex;flex-direction:column;gap:18px}
-.anat-copy h3{font-size:clamp(34px,4vw,54px);text-transform:uppercase}
-.anat-copy p{color:var(--on-d-2);max-width:34em}
-.joints{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--rule-d);border-radius:var(--r);align-self:flex-start}
-.joints span{padding:10px 18px;border-left:1px solid var(--rule-d)}
-.joints span:first-child{border-left:0}
-.cos{color:var(--on-d-3)}
-@media (max-width:980px){.course .sec-h,.toc,.anat figure,.anat-copy{grid-column:1/-1}.anat figure{max-width:300px}}
-@media (max-width:600px){.toc{columns:1}}
-.addons{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:24px;border-top:1px solid var(--rule-d);padding-top:56px}
-.addons-h{grid-column:1/span 4;display:flex;flex-direction:column;gap:14px}
-.addons-h h3{font-size:clamp(30px,3.4vw,46px);text-transform:uppercase}
-.addons-h p:last-child{color:var(--on-d-2)}
-.addon-list{grid-column:6/span 7;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.addon-list li{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--rule-d);border-radius:var(--r)}
-.addon-list li b{font-size:18px}
-.addon-list li .mono{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-d-3)}
-.addon-list li.live{border-color:var(--violet-lt)}
-.addon-list li.live .mono{color:var(--amber)}
-.addon-list li em{font-style:normal;font-size:14px;color:var(--on-d-2)}
-@media (max-width:980px){.addons-h,.addon-list{grid-column:1/-1}}
-@media (max-width:420px){.addon-list{grid-template-columns:1fr}}
-
-/* career */
-.career .grid{row-gap:48px;align-items:start}
-.career .sec-h{grid-column:1/span 5}
-.steps{grid-column:1/span 5;list-style:none;padding:0;border-top:2px solid var(--ink)}
-.steps li{display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-bottom:1px solid var(--rule-l);font-size:18px;font-weight:600}
-.steps .mono{padding-top:4px}
-.tools{grid-column:7/span 6;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-top:2px solid var(--ink)}
-.tools div{padding:20px 20px 22px 0;border-bottom:1px solid var(--rule-l);display:flex;flex-direction:column;gap:6px}
-.tools div:nth-child(even){padding-left:20px;border-left:1px solid var(--rule-l)}
-.tools b{font:800 24px/1.05 var(--display);font-stretch:85%}
-.tools p{color:var(--ink-2);font-size:16px}
-.career figure{grid-column:7/span 6;display:flex;gap:24px;align-items:flex-end}
-.career .phone{position:static;width:min(260px,48%)}
-.career figcaption{color:var(--ink-2);max-width:18em}
-@media (max-width:980px){.career .sec-h,.steps,.tools,.career figure{grid-column:1/-1}}
-@media (max-width:560px){.tools{grid-template-columns:minmax(0,1fr)}.tools div:nth-child(even){padding-left:0;border-left:0}}
+.after-demo{text-align:center;margin-top:40px;color:var(--ink-2)}
+.after-demo a{color:var(--violet-ink);font-weight:700}
 
 /* pricing */
-.pricing .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px}
-.pricing .sec-h{max-width:640px}
-.bill{display:inline-flex;border:1px solid var(--rule-l);border-radius:var(--r);padding:3px;background:var(--card)}
-.bill button{border:0;background:transparent;color:var(--ink-2);font:600 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;min-height:40px;padding:0 16px;border-radius:2px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.bill button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.bill{display:inline-flex;border:1px solid var(--rule-d);border-radius:var(--r);padding:3px;background:var(--navy-2);margin-top:8px}
+.bill button{border:0;background:transparent;color:var(--on-d-2);font:600 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;min-height:40px;padding:0 16px;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.bill button[aria-pressed="true"]{background:var(--on-d);color:var(--navy)}
 .bill button em{font-style:normal;color:var(--amber)}
-.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule-l)}
-.plan{padding:28px 22px 28px;border-left:1px solid var(--rule-l);display:flex;flex-direction:column;gap:16px;min-width:0}
-.plan:first-child{border-left:0;padding-left:0}
-.plan.pick{background:var(--navy);color:var(--on-d);border-left-color:var(--navy);padding-left:22px;margin-top:-2px;border-top:2px solid var(--violet)}
-.plan.pick + .plan{border-left-color:transparent}
-.plan .tag{display:flex;justify-content:space-between;gap:8px}
-.plan.pick .tag .mono{color:var(--amber)}
-.plan h3{font:800 34px/1 var(--display);font-stretch:80%;text-transform:uppercase}
+.bill button[aria-pressed="true"] em{color:var(--magenta)}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan{padding:28px 24px;border:1px solid var(--rule-d);border-radius:10px;display:flex;flex-direction:column;gap:14px;min-width:0;background:var(--navy-2)}
+.plan.pick{border-color:var(--violet-lt);box-shadow:0 0 0 1px var(--violet-lt)}
+.plan .tag{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--on-d-3)}
+.plan.pick .tag{color:var(--amber)}
+.plan h3{font:800 30px/1 var(--display);font-stretch:80%;text-transform:uppercase}
 .price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.price b{font:800 56px/.9 var(--display);font-stretch:72%;font-variant-numeric:tabular-nums}
-.price span{font-family:var(--mono);font-size:13px;color:var(--ink-2)}
-.plan.pick .price span,.plan.pick .note{color:var(--on-d-2)}
-.note{font-size:15px;color:var(--ink-2);min-height:3em}
-.plan ul{list-style:none;padding:0;display:flex;flex-direction:column;font-size:15px}
-.plan li{padding:9px 0 9px 22px;border-top:1px solid var(--rule-l);position:relative}
-.plan.pick li{border-top-color:var(--rule-d)}
-.plan li::before{content:"";position:absolute;left:2px;top:15px;width:9px;height:5px;border-left:2px solid var(--emerald);border-bottom:2px solid var(--emerald);transform:rotate(-45deg)}
-.plan.pick li::before{border-color:var(--amber)}
-.plan .vol{font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--ink-2);border-top:1px dashed var(--rule-l);padding-top:12px}
+.price b{font:800 52px/.9 var(--display);font-stretch:72%;font-variant-numeric:tabular-nums}
+.price span{font-size:14px;color:var(--on-d-2)}
+.note{font-size:15px;color:var(--on-d-2);min-height:3em}
+.plan ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--on-d-2);margin-bottom:8px}
+.plan li{padding-left:24px;position:relative}
+.plan li::before{content:"";position:absolute;left:2px;top:7px;width:9px;height:5px;border-left:2px solid var(--emerald);border-bottom:2px solid var(--emerald);transform:rotate(-45deg)}
 .plan .btn{margin-top:auto}
-@media (max-width:1080px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plan:nth-child(3){border-left:0;padding-left:0}.plan:nth-child(-n+2){border-bottom:1px solid var(--rule-l)}.plan.pick + .plan{border-left-color:var(--rule-l)}}
-@media (max-width:640px){.plans{grid-template-columns:minmax(0,1fr)}.plan,.plan:nth-child(3){border-left:0;padding-left:0;border-bottom:1px solid var(--rule-l)}.plan.pick{padding-left:20px;padding-right:20px;margin-inline:-20px}}
+@media (max-width:1020px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.plans{grid-template-columns:minmax(0,1fr)}}
 
 /* teams */
-.teams .grid{row-gap:40px;align-items:start}
-.teams .sec-h{grid-column:1/span 5}
-.teams form{grid-column:7/span 6;display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:2px solid var(--on-d);padding-top:24px}
-.teams label{display:flex;flex-direction:column;gap:8px;min-width:0}
-.teams label .mono{color:var(--on-d-3)}
-.teams input,.teams select{font:500 16px var(--body);color:var(--on-d);background:var(--navy-2);border:1px solid var(--rule-d);border-radius:var(--r);padding:0 12px;min-height:50px;width:100%;color-scheme:dark}
-.teams input:focus,.teams select:focus{border-color:var(--violet-lt);outline:none}
+.teams .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.teams .sec-h{margin-bottom:0}
+.teams form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.teams label{display:flex;flex-direction:column;gap:8px;min-width:0;font-size:14px;font-weight:600;color:var(--ink-2)}
+.teams input,.teams select{font:500 16px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--rule-l);border-radius:var(--r);padding:0 12px;min-height:50px;width:100%;color-scheme:light}
+.teams input:focus,.teams select:focus{border-color:var(--violet);outline:none}
 .teams .btn,.teams .msg{grid-column:1/-1}
 .msg{font-size:15px;min-height:1.5em;color:var(--on-d-2)}
-@media (max-width:980px){.teams .sec-h,.teams form{grid-column:1/-1}}
+.paper .msg{color:var(--ink-2)}
+@media (max-width:900px){.teams .wrap{grid-template-columns:minmax(0,1fr);gap:40px}}
 @media (max-width:520px){.teams form{grid-template-columns:minmax(0,1fr)}}
 
 /* faq */
-.faq .grid{row-gap:40px}
-.faq .sec-h{grid-column:1/span 4}
-.qa{grid-column:6/span 7;border-top:2px solid var(--ink)}
-.qa details{border-bottom:1px solid var(--rule-l)}
-.qa summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 24px;gap:16px;align-items:center;padding:20px 0;font-size:19px;font-weight:700}
+.qa{max-width:760px;margin:0 auto;border-top:1px solid var(--rule-d)}
+.qa details{border-bottom:1px solid var(--rule-d)}
+.qa summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 24px;gap:16px;align-items:center;padding:22px 0;font-size:19px;font-weight:600}
 .qa summary::-webkit-details-marker{display:none}
-.qa summary::after{content:"+";font:500 22px var(--mono);color:var(--violet-ink);text-align:right}
+.qa summary::after{content:"+";font:500 22px var(--mono);color:var(--violet-lt);text-align:right}
 .qa details[open] summary::after{content:"\2212"}
-.qa details p{padding:0 40px 22px 0;color:var(--ink-2);max-width:42em}
-@media (max-width:980px){.faq .sec-h,.qa{grid-column:1/-1}}
+.qa details p{padding:0 40px 24px 0;color:var(--on-d-2);max-width:42em}
+.qa a{color:var(--violet-lt)}
 
 /* closing */
-.close .grid{align-items:end;row-gap:40px}
-.close h2{grid-column:1/span 7;font-size:clamp(52px,7.4vw,104px);text-transform:uppercase}
+.close{text-align:center;border-top:1px solid var(--rule-d)}
+.close .wrap{display:flex;flex-direction:column;align-items:center;gap:28px}
+.close h2{font-size:clamp(44px,6vw,84px);text-transform:uppercase}
 .close h2 span{color:var(--violet-lt)}
-.close form{grid-column:9/span 4;display:flex;flex-direction:column;gap:10px}
-.close .frow{display:flex;gap:8px}
-.close input{flex:1;min-width:0;font:500 16px var(--body);color:var(--on-d);background:var(--navy-2);border:1px solid var(--rule-d);border-radius:var(--r);padding:0 14px;min-height:52px;color-scheme:dark}
+.close form{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:28px;width:100%;max-width:440px}
+.close .frow{display:flex;gap:8px;width:100%}
+.close input{flex:1;min-width:0;font:500 16px var(--body);color:var(--on-d);background:var(--navy-2);border:1px solid var(--rule-d);border-radius:var(--r);padding:0 14px;min-height:48px;color-scheme:dark}
 .close input:focus{border-color:var(--violet-lt);outline:none}
-.close label{color:var(--on-d-3)}
-@media (max-width:980px){.close h2,.close form{grid-column:1/-1}}
+.close .frow .btn{min-height:48px}
+.close label{font-size:14px;color:var(--on-d-3)}
 
-footer{border-top:1px solid var(--rule-d);padding-block:36px 44px;color:var(--on-d-3);font-size:14px}
-footer .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:20px}
-footer .mark{grid-column:1/span 3;color:var(--on-d);font-size:18px}
+footer{border-top:1px solid var(--rule-d);padding-block:40px 48px;color:var(--on-d-3);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:flex-start;justify-content:space-between}
+footer .mark{color:var(--on-d);font-size:18px}
 footer .mark img{width:26px;height:26px}
-footer p{grid-column:4/span 6;max-width:44em}
-footer nav{grid-column:10/span 3;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+footer p{max-width:44em;flex:1 1 320px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 footer nav a{text-decoration:none;color:var(--on-d-2)}
-@media (max-width:760px){footer .mark,footer p,footer nav{grid-column:1/-1;align-items:flex-start}}
+footer nav a:hover{color:#fff}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -304,12 +207,11 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
 <header class="hdr">
   <div class="wrap">
     <a class="mark" href="#top"><img src="icon-180.png" alt="" width="32" height="32">Reps</a>
-    <nav class="mono" aria-label="Main">
-      <a href="#sim">The sim</a>
-      <a href="#course">Course</a>
-      <a href="#career">Career</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
-      <a href="#teams">Teams</a>
+      <a href="#teams">For teams</a>
+      <a href="#faq">FAQ</a>
     </nav>
     <a class="btn go" href="https://app.repsortho.com/">Start free</a>
   </div>
@@ -317,170 +219,72 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
 
 <main id="top">
   <section class="hero">
-    <div class="wrap grid">
+    <div class="wrap">
       <div class="hero-copy">
-        <p class="mono">Sports medicine, trauma and total joint add-ons live</p>
-        <h1 class="cond">Medical device sales training that puts you through a full OR case day <span>before you interview.</span></h1>
-        <p class="sub cond">Be the rep the surgeon asks for.</p>
-        <p class="lede"><b>How to get into medical device sales with no experience: learn the trays, run the case, win the panel.</b> Reps teaches you the anatomy, the implants and the etiquette, then walks you through every interview round. One core track of twelve modules for every rep, then specialty add-ons, with eighteen cases where the clock is running.</p>
-        <p class="proof mono"><span>30-60-90 plan builder</span><span>Brag book</span><span>Case coach</span><span>5 interview rounds</span></p>
-        <div class="ctas">
-          <a class="btn go" href="https://app.repsortho.com/">Start free <span class="arr">&rarr;</span></a>
-          <a class="btn line" href="#sim">Run the first step</a>
+        <p class="eyebrow">Be the rep the surgeon asks for</p>
+        <h1 class="cond">Medical device sales training that puts you in the OR <span>before you interview.</span></h1>
+        <p class="lede">Learn the anatomy, implants and OR etiquette, run timed surgery cases, and prep every interview round. <b>No medical background needed.</b></p>
+        <div class="cta-row">
+          <a class="btn go big" href="https://app.repsortho.com/">Start free <span class="arr">&rarr;</span></a>
+          <a class="textlink" data-track href="#sim">Try a case step first</a>
         </div>
-        <div class="board">
-          <table>
-            <caption class="mono">Tomorrow's board &middot; three of the 18 sim cases</caption>
-            <tbody>
-              <tr><td>07:30</td><td class="proc">Knee scope, meniscus trim</td><td>Dr. Nguyen</td></tr>
-              <tr><td>09:45</td><td class="proc">ACL and meniscal repair</td><td>Dr. Okafor</td></tr>
-              <tr><td>12:15</td><td class="proc">ACL + MPFL reconstruction</td><td>Dr. Reyes</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <p class="fine">Free plan, works in your browser. Upgrade when you're ready.</p>
       </div>
-      <div class="hero-shots" aria-label="Screens from the Reps app">
-        <div class="phone back"><img src="shot-anatomy.jpg" alt="Reps anatomy explorer: a Gray's Anatomy plate of the shoulder with 12 numbered markers" width="585" height="1266"></div>
-        <div class="phone front"><img src="shot-sim-arrive.jpg" alt="Reps surgery sim: step 1 of 8, you arrive 30 minutes before the first case. What do you do first?" width="585" height="1266"></div>
-        <p class="callout mono c2"><b>07:00</b> case clock</p>
-        <p class="callout mono c1"><b>4</b> calls per step</p>
+      <div class="hero-shot">
+        <div class="phone"><img src="shot-sim-arrive.jpg" alt="Reps surgery sim: step 1 of 8, you arrive 30 minutes before the first case. What do you do first?" width="585" height="1266"></div>
       </div>
     </div>
+  </section>
+
+  <section class="band how" id="how">
     <div class="wrap">
-      <div class="facts" style="margin-top:72px;border-top:1px solid var(--rule-d)">
-        <div><b>12</b><span class="mono">Course modules</span></div>
-        <div><b>100</b><span class="mono">Short lessons</span></div>
-        <div><b>18</b><span class="mono">Surgery sim cases</span></div>
-        <div><b>10</b><span class="mono">Device companies</span></div>
+      <div class="sec-h">
+        <p class="eyebrow">How it works</p>
+        <h2 class="cond">Three steps from outsider to ready.</h2>
       </div>
+      <ol class="pillars">
+        <li><span class="n">01</span><h3>Learn the job</h3><p>A 12-module core track on anatomy, instruments, OR etiquette, compliance and selling, in short lessons you can finish before a case.</p></li>
+        <li><span class="n">02</span><h3>Run the case</h3><p>18 timed surgery sims across sports medicine, trauma and total joint. Wrong calls cost minutes, and you see what a veteran rep would do.</p></li>
+        <li><span class="n">03</span><h3>Land the job</h3><p>Prep all five hiring rounds with AI roleplay, a 30-60-90 plan builder, a brag book and a case coach.</p></li>
+      </ol>
     </div>
   </section>
 
   <section class="band paper sim" id="sim">
-    <div class="wrap grid">
-      <div class="sec-h">
-        <p class="num-tag mono"><span>01</span><span>The sim</span><span>Case day, start to finish</span></p>
-        <h2 class="cond">Your first case day happens here.</h2>
-        <p>Every case runs on a clock, from the moment you badge in to the last implant logged. Each step gives you four calls. The wrong one costs minutes, and the app tells you what a veteran rep would have done.</p>
-      </div>
-
-      <div class="sim-demo">
-        <div class="case" id="demo">
-          <div class="case-top">
-            <div><span class="mono">Step 1 of 8 &middot; Setup</span><h3>Arrive</h3></div>
-            <div><span class="clock" id="clock">07:00</span><span class="sched" id="sched">On schedule</span></div>
-          </div>
-          <p class="scene"><span class="mono">Knee scope &middot; Dr. Nguyen &middot; OR 4</span>You arrive 30 minutes before the first case of the day. What do you do first?</p>
-          <div class="opts" id="opts">
-            <button class="opt" type="button" data-k="a"><span class="k">A</span>Wait in the lounge until the surgeon calls you</button>
-            <button class="opt" type="button" data-k="b"><span class="k">B</span>Introduce yourself to the patient and explain the products</button>
-            <button class="opt" type="button" data-k="c"><span class="k">C</span>Check in at the vendor desk, then confirm the implants and instruments on the surgeon's preference card are in the room or ready</button>
-            <button class="opt" type="button" data-k="d"><span class="k">D</span>Go into the OR and start opening implants</button>
-          </div>
-          <div class="fb" id="fb" hidden>
-            <h4 id="fb-h"></h4>
-            <p id="fb-p"></p>
-            <p class="tip"><b>Rep tip:</b> Read the preference card the night before and flag anything that is not in stock.</p>
-            <button class="again" id="again" type="button">Run it again</button>
-          </div>
-        </div>
-      </div>
-
-      <ul class="sim-notes">
-        <li><span class="mono">Clock</span><span><b>A case day, not a quiz.</b>Arrival, room setup, the procedure steps and the paperwork after. Slow calls push you behind schedule.</span></li>
-        <li><span class="mono">Cases</span><span><b>Eighteen cases across three add-ons.</b>Total joint: cemented total knee, direct anterior total hip, robotic partial knee and hip hemiarthroplasty. Trauma: hip fracture nail, tibia nail, ankle ORIF and wrist plate. Sports medicine: rotator cuff, Bankart, SLAP, biceps tenodesis, meniscus, ACL, hip labrum and ankle ligament work.</span></li>
-        <li><span class="mono">Modes</span><span><b>Learn it, then test it.</b>Learn mode coaches you through. Test mode scores you, and a clean run earns a proficiency card.</span></li>
-      </ul>
-
-      <div class="sim-shots">
-        <figure><div class="phone"><img src="shot-sim-arrive.jpg" alt="The sim asks what to do first on arrival" width="585" height="1266"></div><figcaption class="mono">The call</figcaption></figure>
-        <figure><div class="phone"><img src="shot-sim-feedback.jpg" alt="Feedback for a wrong call: plus 5 minutes, with the better answer and a rep tip" width="585" height="1266"></div><figcaption class="mono">The debrief, +5 min</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="band course dark" id="course">
-    <div class="wrap grid">
-      <div class="sec-h">
-        <p class="num-tag mono"><span>02</span><span>The core track</span><span>12 modules</span></p>
-        <h2 class="cond">What the job assumes you already know.</h2>
-        <p>Every rep takes the same core track: OR etiquette, compliance, anatomy, instruments, selling skills and the job hunt. Short cards and a quiz per module, built to be done in the parking lot before a case.</p>
-      </div>
-      <ol class="toc">
-        <li class="free"><span class="mono">01</span>Basic anatomy</li>
-        <li><span class="mono">02</span>Surgical instruments</li>
-        <li><span class="mono">03</span>OR etiquette</li>
-        <li><span class="mono">04</span>Company product knowledge</li>
-        <li><span class="mono">05</span>Surgical technique</li>
-        <li><span class="mono">06</span>Fracture classification</li>
-        <li><span class="mono">07</span>Competitive selling</li>
-        <li><span class="mono">08</span>Sales skills</li>
-        <li><span class="mono">09</span>Business management</li>
-        <li><span class="mono">10</span>Capstone: land the job</li>
-        <li><span class="mono">11</span>Your first year as an associate rep</li>
-        <li><span class="mono">12</span>Your path in</li>
-      </ol>
-
-      <div class="addons">
-        <div class="addons-h">
-          <p class="mono" style="color:var(--violet-lt)">Specialty add-ons</p>
-          <h3 class="cond">Then go deep in one specialty.</h3>
-          <p>Add-ons sit on top of the core track and ship one at a time, in this priority order. Trauma, total joint and sports medicine are live, spine is next, and the rest each have a short primer in the app until their full add-on is built.</p>
-        </div>
-        <ul class="addon-list">
-          <li class="live"><b>Trauma</b><span class="mono">Live</span><em>Primer, deeper lessons, 4 fracture sim cases, flashcards, fracture map</em></li>
-          <li class="live"><b>Total joint</b><span class="mono">Live</span><em>Primer, deeper lessons, 4 joint replacement sim cases, flashcards, implant map</em></li>
-          <li class="live"><b>Sports medicine</b><span class="mono">Live</span><em>Primer, 10 sim cases, anatomy explorer</em></li>
-          <li><b>Spine</b><span class="mono">Planned</span><em>Primer in the app</em></li>
-          <li><b>Neuro</b><span class="mono">Planned</span><em>Primer in the app</em></li>
-          <li><b>Cardio</b><span class="mono">Planned</span><em>Primer in the app</em></li>
-        </ul>
-      </div>
-
-      <div class="anat">
-        <figure><div class="phone"><img src="shot-anatomy.jpg" alt="Shoulder anatomy plate with tappable markers" width="585" height="1266"></div></figure>
-        <div class="anat-copy">
-          <p class="mono" style="color:var(--violet-lt)">Anatomy explorer</p>
-          <h3 class="cond">Tap the labrum. Then find it again blind.</h3>
-          <p>Classic Gray's Anatomy plates and clean diagrams of the four joints you'll cover most. Tap any marker for what it is and why the surgeon cares, then switch to Find it and get quizzed on the same plate.</p>
-          <div class="joints mono"><span>Shoulder</span><span>Hip</span><span>Knee</span><span>Ankle</span></div>
-          <p class="cos mono">Learn the product lines at Stryker and 9 other device companies, so you can talk shop with any hiring manager.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band paper career" id="career">
-    <div class="wrap grid">
-      <div class="sec-h">
-        <p class="num-tag mono"><span>03</span><span>Career</span><span>Land the job</span></p>
-        <h2 class="cond">The interview is a case too.</h2>
-        <p>Med device hiring runs in rounds, and every round gets scored. Reps walks you through each one and gives you the tools hiring managers expect to see.</p>
-      </div>
-      <div class="tools">
-        <div><b>AI roleplay</b><p>Talk to a surgeon, nurse or buyer and get scored on a published rubric.</p></div>
-        <div><b>30-60-90 plan builder</b><p>Build the plan most panels ask for, score it and keep a copy.</p></div>
-        <div><b>Brag book</b><p>Your résumé, results and references in the binder hiring managers flip through.</p></div>
-        <div><b>Case coach</b><p>Rehearse your panel case presentation against the clock.</p></div>
-      </div>
-      <ol class="steps">
-        <li><span class="mono">R1</span>Recruiter screen</li>
-        <li><span class="mono">R2</span>Strengths assessment</li>
-        <li><span class="mono">R3</span>Manager interviews</li>
-        <li><span class="mono">R4</span>Panel case presentation</li>
-        <li><span class="mono">R5</span>Ride-along</li>
-      </ol>
-      <figure><div class="phone"><img src="shot-career.jpg" alt="The Career tab: land the job, with the five hiring rounds and AI roleplay" width="585" height="1266"></div><figcaption class="mono">Career tab, in the app today</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="band paper pricing" id="pricing" style="padding-top:0">
     <div class="wrap">
-      <div class="head">
-        <div class="sec-h">
-          <p class="num-tag mono"><span>04</span><span>Pricing</span><span></span></p>
-          <h2 class="cond">Start free. Pay when you're serious.</h2>
+      <div class="sec-h center">
+        <p class="eyebrow">Try it now</p>
+        <h2 class="cond">Your first case day starts here.</h2>
+        <p>Every step gives you four calls and a running clock. Make the first one.</p>
+      </div>
+      <div class="case" id="demo">
+        <div class="case-top">
+          <div><span class="mono">Step 1 of 8 &middot; Setup</span><h3>Arrive</h3></div>
+          <div><span class="clock" id="clock">07:00</span><span class="sched" id="sched">On schedule</span></div>
         </div>
+        <p class="scene"><span class="mono">Knee scope &middot; Dr. Nguyen &middot; OR 4</span>You arrive 30 minutes before the first case of the day. What do you do first?</p>
+        <div class="opts" id="opts">
+          <button class="opt" type="button" data-k="a"><span class="k">A</span>Wait in the lounge until the surgeon calls you</button>
+          <button class="opt" type="button" data-k="b"><span class="k">B</span>Introduce yourself to the patient and explain the products</button>
+          <button class="opt" type="button" data-k="c"><span class="k">C</span>Check in at the vendor desk, then confirm the implants and instruments on the surgeon's preference card are in the room or ready</button>
+          <button class="opt" type="button" data-k="d"><span class="k">D</span>Go into the OR and start opening implants</button>
+        </div>
+        <div class="fb" id="fb" hidden>
+          <h4 id="fb-h"></h4>
+          <p id="fb-p"></p>
+          <p class="tip"><b>Rep tip:</b> Read the preference card the night before and flag anything that is not in stock.</p>
+          <button class="again" id="again" type="button">Run it again</button>
+        </div>
+      </div>
+      <p class="after-demo">Seven more steps to go. <a data-track href="https://app.repsortho.com/">Finish the case free &rarr;</a></p>
+    </div>
+  </section>
+
+  <section class="band pricing" id="pricing">
+    <div class="wrap">
+      <div class="sec-h center">
+        <p class="eyebrow">Pricing</p>
+        <h2 class="cond">Start free. Pay when you're serious.</h2>
         <div class="bill" role="group" aria-label="Billing period for Pro">
           <button type="button" id="bill-y" aria-pressed="true">Yearly <em>&minus;43%</em></button>
           <button type="button" id="bill-m" aria-pressed="false">Monthly</button>
@@ -488,86 +292,85 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
       </div>
       <div class="plans">
         <div class="plan">
-          <div class="tag"><span class="mono">Try it</span></div>
+          <p class="tag">Try it</p>
           <h3>Free</h3>
           <div class="price"><b>$0</b><span>forever</span></div>
           <p class="note">See if the work fits you.</p>
-          <ul><li>The first module: Basic anatomy</li><li>One full surgery sim case</li><li>Daily streaks</li></ul>
+          <ul><li>Module 1: Basic anatomy</li><li>One full surgery sim</li><li>Daily streaks</li></ul>
           <a class="btn line" href="https://app.repsortho.com/">Start free</a>
         </div>
         <div class="plan pick">
-          <div class="tag"><span class="mono">Best value</span></div>
+          <p class="tag">Best value</p>
           <h3>Pro</h3>
           <div class="price"><b id="pro-price">$199</b><span id="pro-per">/ year</span></div>
           <p class="note" id="pro-note">About $16.58 a month. Or $29 monthly.</p>
-          <ul><li>Everything unlocked</li><li>The full 12-module core track</li><li>Specialty add-ons as they ship</li><li>All 18 surgery sims: 10 sports medicine, 4 trauma, 4 total joint</li><li>Practice, review and readiness score</li><li>Career tools</li></ul>
+          <ul><li>All 12 core modules</li><li>All 18 surgery sims</li><li>Specialty add-ons as they ship</li><li>Career and interview tools</li></ul>
           <a class="btn go" href="#start" id="pro-cta">Get Pro yearly</a>
         </div>
         <div class="plan">
-          <div class="tag"><span class="mono">With a mentor</span></div>
+          <p class="tag">With a mentor</p>
           <h3>Pro + Mentor</h3>
           <div class="price"><b>$99</b><span>/ month</span></div>
           <p class="note">Pro, plus a rep in your corner.</p>
-          <ul><li>Everything in Pro</li><li>Two 30-minute calls a month with a vetted current or former ortho rep</li><li>Résumé and interview prep</li><li>Mock case coverage</li></ul>
+          <ul><li>Everything in Pro</li><li>Two 30-min calls a month with a vetted ortho rep</li><li>Résumé, interview and mock case prep</li></ul>
           <a class="btn line" href="#start" id="mentor-cta">Get a mentor</a>
         </div>
         <div class="plan">
-          <div class="tag"><span class="mono">For companies</span></div>
+          <p class="tag">For companies</p>
           <h3>Teams</h3>
           <div class="price"><b>$49</b><span>per rep / mo, billed yearly</span></div>
-          <p class="note">Onboard new reps on your products. 5 seat minimum.</p>
-          <ul><li>Everything in Pro for every rep</li><li>Company-assigned learning paths</li><li>Custom modules for your products</li><li>Manager dashboard: progress, quiz scores, sim results, readiness</li><li>Assignments with due dates and reminders</li><li>Alerts when a rep falls behind or is ready</li><li>Exportable onboarding reports</li></ul>
-          <p class="vol">About $39 / rep at 25+ seats<br>Custom pricing at 100+<br>Free 30-day pilot for one team</p>
+          <p class="note">5 seat minimum. About $39 at 25+ seats.</p>
+          <ul><li>Everything in Pro for every rep</li><li>Custom modules on your products</li><li>Manager dashboard</li><li>Free 30-day pilot</li></ul>
           <a class="btn line" href="#teams">Book a demo</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band teams dark" id="teams">
-    <div class="wrap grid">
+  <section class="band paper teams" id="teams">
+    <div class="wrap">
       <div class="sec-h">
-        <p class="num-tag mono"><span>05</span><span>Reps for Teams</span><span></span></p>
+        <p class="eyebrow">Reps for Teams</p>
         <h2 class="cond">Know who's ready to cover a case.</h2>
-        <p>Assign paths, add your own product modules, and see every new rep's quiz scores, sim results and readiness on one dashboard. We'll set up a free 30-day pilot for one team.</p>
+        <p>Assign learning paths, add your own product modules, and see every new rep's progress on one dashboard. Custom pricing at 100+ seats. We'll set up a free 30-day pilot for one team.</p>
       </div>
       <form id="dm" novalidate>
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <label for="dm-name"><span class="mono">Your name</span><input id="dm-name" autocomplete="name" required></label>
-        <label for="dm-email"><span class="mono">Work email</span><input id="dm-email" type="email" autocomplete="email" required></label>
-        <label for="dm-co"><span class="mono">Company</span><input id="dm-co" autocomplete="organization" required></label>
-        <label for="dm-size"><span class="mono">Reps to train</span><select id="dm-size"><option>5 to 24</option><option>25 to 99</option><option>100 or more</option></select></label>
+        <label for="dm-name">Your name<input id="dm-name" autocomplete="name" required></label>
+        <label for="dm-email">Work email<input id="dm-email" type="email" autocomplete="email" required></label>
+        <label for="dm-co">Company<input id="dm-co" autocomplete="organization" required></label>
+        <label for="dm-size">Reps to train<select id="dm-size"><option>5 to 24</option><option>25 to 99</option><option>100 or more</option></select></label>
         <button class="btn go" type="submit">Book a demo</button>
         <p class="msg" id="dm-msg" role="status"></p>
       </form>
     </div>
   </section>
 
-  <section class="band paper faq" id="faq">
-    <div class="wrap grid">
-      <div class="sec-h">
-        <p class="num-tag mono"><span>06</span><span>Questions</span><span></span></p>
+  <section class="band faq" id="faq">
+    <div class="wrap">
+      <div class="sec-h center">
+        <p class="eyebrow">Questions</p>
         <h2 class="cond">Before you sign up.</h2>
       </div>
       <div class="qa">
         <details><summary>Do I need a medical background?</summary><p>No. Module one starts with the anatomy and vocabulary, and everything builds from there. Plenty of strong reps came from sales, sports or the military.</p></details>
-        <details><summary>Is it only sports medicine?</summary><p>No. Everyone starts with the same core track: OR etiquette, compliance, anatomy, instruments, product knowledge across 10 companies, selling skills and the job hunt. Specialty add-ons go on top and ship one at a time. Sports medicine is live, with ten surgery sim cases, trauma is live, with four fracture cases, and total joint is live, with four joint replacement cases. Spine is next. Neuro and cardio each already have a short primer in the app.</p></details>
+        <details><summary>Which specialties are covered?</summary><p>Everyone starts with the same core track: OR etiquette, compliance, anatomy, instruments, product knowledge across 10 device companies, selling skills and the job hunt. Specialty add-ons go on top. Sports medicine (10 surgery sim cases), trauma (4 fracture cases) and total joint (4 joint replacement cases) are live. Spine is next, and neuro and cardio each have a short primer in the app.</p></details>
         <details><summary>Can I cancel Pro?</summary><p>Yes. Pro is a subscription, monthly or yearly, and you can cancel any time. You keep access until the end of the period you paid for.<a id="manage-plan" href="#" hidden> Manage or cancel your plan.</a></p></details>
         <details><summary>What do I get with a mentor?</summary><p>Pro + Mentor pairs you with a current or former orthopedic rep, vetted by us. You get two 30-minute calls a month, help with your résumé and interviews, and mock case coverage so you can practice a case with someone who has done the job.</p></details>
-        <details><summary>How does Reps for Teams work?</summary><p>Managers assign learning paths, add modules on their own products and track every rep's progress, quiz scores, sim results and readiness from one dashboard. Teams start at 5 seats, and one team can pilot it free for 30 days.</p></details>
-        <details><summary>Is Reps affiliated with a device company?</summary><p>No. Reps is independent. The product knowledge module teaches you about the major manufacturers so you can talk about any of them.</p></details>
+        <details><summary>How does Reps for Teams work?</summary><p>Managers assign learning paths with due dates, add modules on their own products and track every rep's progress, quiz scores, sim results and readiness from one dashboard, with alerts and exportable onboarding reports. Teams start at 5 seats, and one team can pilot it free for 30 days.</p></details>
+        <details><summary>Is Reps affiliated with a device company?</summary><p>No. Reps is independent. The product knowledge module teaches you about Stryker and the other major manufacturers so you can talk shop with any hiring manager.</p></details>
       </div>
     </div>
   </section>
 
   <section class="band close" id="start">
-    <div class="wrap grid">
+    <div class="wrap">
       <h2 class="cond">First case is <span>07:30.</span> Be ready.</h2>
+      <a class="btn go big" href="https://app.repsortho.com/">Start free <span class="arr">&rarr;</span></a>
       <form id="wl" novalidate>
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <a class="btn go" href="https://app.repsortho.com/">Start free in your browser <span class="arr">&rarr;</span></a>
-        <label class="mono" for="wl-email">Or get new modules by email</label>
-        <div class="frow"><input id="wl-email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn go" type="submit">Join</button></div>
+        <label for="wl-email">Or get new modules by email</label>
+        <div class="frow"><input id="wl-email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn line" type="submit">Join</button></div>
         <p class="msg" id="wl-msg" role="status"></p>
       </form>
     </div>
@@ -578,7 +381,7 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
   <div class="wrap">
     <a class="mark" href="#top"><img src="icon-180.png" alt="" width="26" height="26">Reps</a>
     <p>Reps by Repsortho is an independent training product. It is not affiliated with or endorsed by any medical device manufacturer named in the course. Company and product names belong to their owners.</p>
-    <nav class="mono" aria-label="Footer"><a href="#sim">The sim</a><a href="#pricing">Pricing</a><a href="#teams">Teams</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+    <nav aria-label="Footer"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#teams">Teams</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
   </div>
 </footer>
 <script src="payments.js" defer></script>
@@ -637,7 +440,7 @@ footer nav a{text-decoration:none;color:var(--on-d-2)}
   function track(event,label){ post('events',{ event:event, label:label?String(label).slice(0,80):null, path:location.pathname+location.hash, device:w<700?'mobile':w<1100?'tablet':'desktop' }).catch(function(e){ console.warn('[reps] analytics',e.message); }); }
   track('pageview');
   var interest=null;
-  document.addEventListener('click',function(e){ var a=e.target.closest('a.btn'); if(!a) return;
+  document.addEventListener('click',function(e){ var a=e.target.closest('a.btn,a[data-track]'); if(!a) return;
     var label=a.textContent.replace(/\s+/g,' ').replace('→','').trim(); track('cta_click',label);
     if(a.getAttribute('href')==='#start') interest=label; });
 
