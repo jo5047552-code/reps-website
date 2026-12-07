@@ -231,7 +231,7 @@ footer nav a:hover{color:#fff}
           <a class="btn go big" href="#pricing">Choose your plan <span class="arr">&rarr;</span></a>
           <a class="textlink" data-track href="#sim">Try a case step first</a>
         </div>
-        <p class="fine">Pro is $29 a month or $199 a year. Cancel any time. Works in your browser.</p>
+        <p class="fine">Pro is $50 a month or $349 a year. Cancel any time. Works in your browser.</p>
       </div>
       <div class="hero-shot">
         <div class="phone"><img src="shot-sim-arrive.jpg" alt="Reps surgery sim: step 1 of 8, you arrive 30 minutes before the first case. What do you do first?" width="585" height="1266"></div>
@@ -289,7 +289,7 @@ footer nav a:hover{color:#fff}
         <p class="eyebrow">Pricing</p>
         <h2 class="cond">Pick a plan. Cancel any time.</h2>
         <div class="bill" role="group" aria-label="Billing period for Pro">
-          <button type="button" id="bill-y" aria-pressed="true">Yearly <em>&minus;43%</em></button>
+          <button type="button" id="bill-y" aria-pressed="true">Yearly <em>&minus;42%</em></button>
           <button type="button" id="bill-m" aria-pressed="false">Monthly</button>
         </div>
       </div>
@@ -297,15 +297,15 @@ footer nav a:hover{color:#fff}
         <div class="plan pick">
           <p class="tag">Best value</p>
           <h3>Pro</h3>
-          <div class="price"><b id="pro-price">$199</b><span id="pro-per">/ year</span></div>
-          <p class="note" id="pro-note">About $16.58 a month. Or $29 monthly.</p>
+          <div class="price"><b id="pro-price">$349</b><span id="pro-per">/ year</span></div>
+          <p class="note" id="pro-note">About $29 a month. Or $50 monthly.</p>
           <ul><li>All 12 core modules</li><li>All 18 surgery sims</li><li>Specialty add-ons as they ship</li><li>Career and interview tools</li></ul>
           <a class="btn go" href="#start" id="pro-cta">Get Pro yearly</a>
         </div>
         <div class="plan">
           <p class="tag">With a mentor</p>
           <h3>Pro + Mentor</h3>
-          <div class="price"><b>$99</b><span>/ month</span></div>
+          <div class="price"><b>$125</b><span>/ month</span></div>
           <p class="note">Pro, plus a rep in your corner.</p>
           <ul><li>Everything in Pro</li><li>Two 30-min calls a month with a vetted ortho rep</li><li>Résumé, interview and mock case prep</li></ul>
           <a class="btn line" href="#start" id="mentor-cta">Get a mentor</a>
@@ -349,7 +349,7 @@ footer nav a:hover{color:#fff}
       </div>
       <div class="qa">
         <details><summary>How do I get into medical device sales with no experience?</summary><p>Start with Reps. You don't need a medical background: module one starts with the anatomy and vocabulary, and everything builds from there. Plenty of strong reps came from sales, sports or the military.</p></details>
-        <details><summary>Is there a free trial?</summary><p>Not for individuals. Reps is paid only: Pro is $29 a month or $199 a year, and Pro + Mentor is $99 a month. You can try a case step on this page before you buy. Every plan can be cancelled any time, and you keep access until the end of the period you paid for.</p></details>
+        <details><summary>Is there a free trial?</summary><p>Not for individuals. Reps is paid only: Pro is $50 a month or $349 a year, and Pro + Mentor is $125 a month. You can try a case step on this page before you buy. Every plan can be cancelled any time, and you keep access until the end of the period you paid for.</p></details>
         <details><summary>Which specialties are covered?</summary><p>Everyone starts with the same core track: OR etiquette, compliance, anatomy, instruments, product knowledge across 10 device companies, selling skills and the job hunt. Specialty add-ons go on top. Sports medicine (10 surgery sim cases), trauma (4 fracture cases) and total joint (4 joint replacement cases) are live. Spine is next, and neuro and cardio each have a short primer in the app.</p></details>
         <details><summary>Can I cancel Pro?</summary><p>Yes. Pro is a subscription, monthly or yearly, and you can cancel any time. You keep access until the end of the period you paid for.<a id="manage-plan" href="#" hidden> Manage or cancel your plan.</a></p></details>
         <details><summary>What do I get with a mentor?</summary><p>Pro + Mentor pairs you with a current or former orthopedic rep, vetted by us. You get two 30-minute calls a month, help with your résumé and interviews, and mock case coverage so you can practice a case with someone who has done the job.</p></details>
@@ -411,9 +411,9 @@ footer nav a:hover{color:#fff}
   var by=document.getElementById('bill-y'), bm=document.getElementById('bill-m');
   function bill(y){
     by.setAttribute('aria-pressed',y); bm.setAttribute('aria-pressed',!y);
-    document.getElementById('pro-price').textContent=y?'$199':'$29';
+    document.getElementById('pro-price').textContent=y?'$349':'$50';
     document.getElementById('pro-per').textContent=y?'/ year':'/ month';
-    document.getElementById('pro-note').textContent=y?'About $16.58 a month. Or $29 monthly.':'Cancel any time. $199 yearly saves 43%.';
+    document.getElementById('pro-note').textContent=y?'About $29 a month. Or $50 monthly.':'Cancel any time. $349 yearly saves 42%.';
     document.getElementById('pro-cta').textContent=y?'Get Pro yearly':'Get Pro monthly';
   }
   by.addEventListener('click',function(){bill(true)}); bm.addEventListener('click',function(){bill(false)});
