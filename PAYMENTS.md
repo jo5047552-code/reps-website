@@ -12,9 +12,9 @@ Teams stays on **Book a demo** (no checkout). Free stays on the free-preview sig
 
    | Product name | Price | Billing period | Key |
    |---|---|---|---|
-   | Reps Pro | $199.00 USD | Yearly | `pro-yearly` |
-   | Reps Pro | $29.00 USD | Monthly (add as a second price on the same product) | `pro-monthly` |
-   | Reps Pro + Mentor | $99.00 USD | Monthly | `mentor` |
+   | Reps Pro | $349.00 USD | Yearly | `pro-yearly` |
+   | Reps Pro | $50.00 USD | Monthly (add as a second price on the same product) | `pro-monthly` |
+   | Reps Pro + Mentor | $125.00 USD | Monthly | `mentor` |
 
 4. **Create one Payment Link per price** (Payment Links > New). For each one:
    - Select the product and price from the table.
@@ -55,3 +55,7 @@ There is no account system yet, so access is granted by hand:
 3. For Pro + Mentor, email to book the first mentor call.
 
 When the app gets real accounts, replace this with a Stripe webhook that unlocks Pro automatically.
+
+## Price change 2026-12-07
+
+Pro went from $29/mo and $199/yr to $50/mo and $349/yr and Pro + Mentor from $99/mo to $125/mo (monthly only). Stripe prices can't be edited, so new prices and Payment Links were made. Existing subscribers stay on the price they signed up at. The old Payment Links are deactivated in Stripe, and their ids stay in the app's webhook map so renewals keep working.

@@ -5,9 +5,9 @@
    https://app.repsortho.com/#unlock=<CODE> (see pwa/README.md in the private reps-app repo).
    thanks.html stays as a fallback page. */
 var REPS_PAY = {
-  proYearly:  'https://buy.stripe.com/7sYfZg6gYcmGamYanq3Je03',   // Pro, $199 / year
-  proMonthly: 'https://buy.stripe.com/bJeeVc6gYbiCfHigLO3Je00',   // Pro, $29 / month
-  mentor:     'https://buy.stripe.com/6oU5kC9tabiCgLm3Z23Je02',   // Pro + Mentor, $99 / month
+  proYearly:  'https://buy.stripe.com/fZu6oGcFm86qeDeanq3Je05',   // Pro, $349 / year
+  proMonthly: 'https://buy.stripe.com/00w9AScFm4Ue9iU1QU3Je04',   // Pro, $50 / month
+  mentor:     'https://buy.stripe.com/8x25kCcFm5Yi66I8fi3Je06',   // Pro + Mentor, $125 / month
   portal:     'https://billing.stripe.com/p/login/bJeeVc6gYbiCfHigLO3Je00'    // Stripe customer portal login link (manage or cancel a plan)
 };
 
