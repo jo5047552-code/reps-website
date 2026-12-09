@@ -297,8 +297,8 @@ footer nav a:hover{color:#fff}
         <div class="plan pick">
           <p class="tag">Best value</p>
           <h3>Pro</h3>
-          <div class="price"><b id="pro-price">$349</b><span id="pro-per">/ year</span></div>
-          <p class="note" id="pro-note">About $29 a month. Or $50 monthly.</p>
+          <div class="price"><b id="pro-price">$29</b><span id="pro-per">/ month, billed yearly</span></div>
+          <p class="note" id="pro-note">$349 billed once a year. Saves 42% vs $50 monthly.</p>
           <ul><li>All 12 core modules</li><li>All 18 surgery sims</li><li>Specialty add-ons as they ship</li><li>Career and interview tools</li></ul>
           <a class="btn go" href="#start" id="pro-cta">Get Pro yearly</a>
         </div>
@@ -411,9 +411,9 @@ footer nav a:hover{color:#fff}
   var by=document.getElementById('bill-y'), bm=document.getElementById('bill-m');
   function bill(y){
     by.setAttribute('aria-pressed',y); bm.setAttribute('aria-pressed',!y);
-    document.getElementById('pro-price').textContent=y?'$349':'$50';
-    document.getElementById('pro-per').textContent=y?'/ year':'/ month';
-    document.getElementById('pro-note').textContent=y?'About $29 a month. Or $50 monthly.':'Cancel any time. $349 yearly saves 42%.';
+    document.getElementById('pro-price').textContent=y?'$29':'$50';
+    document.getElementById('pro-per').textContent=y?'/ month, billed yearly':'/ month';
+    document.getElementById('pro-note').textContent=y?'$349 billed once a year. Saves 42% vs $50 monthly.':'Cancel any time. Yearly is $29 a month ($349 billed yearly).';
     document.getElementById('pro-cta').textContent=y?'Get Pro yearly':'Get Pro monthly';
   }
   by.addEventListener('click',function(){bill(true)}); bm.addEventListener('click',function(){bill(false)});
