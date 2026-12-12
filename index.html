@@ -92,7 +92,7 @@ p,h1,h2,h3,ul,ol,figure{margin:0}
 .fine{font-size:14px;color:var(--on-d-3)}
 .hero-shot{justify-self:center}
 .phone{width:290px;border-radius:38px;padding:9px;background:#02040F;box-shadow:0 0 0 1px #2A3566,0 40px 80px -30px rgba(0,0,0,.85)}
-.phone img{border-radius:30px;width:100%;height:auto}
+.phone img,.phone video{border-radius:30px;width:100%;height:auto;display:block}
 @media (max-width:900px){
   .hero{padding-block:64px 88px}
   .hero .wrap{grid-template-columns:minmax(0,1fr);gap:56px}
@@ -148,6 +148,17 @@ p,h1,h2,h3,ul,ol,figure{margin:0}
 .done[hidden]{display:none}
 .done h4{margin:0;font:800 30px/1.05 var(--display);font-stretch:85%;color:var(--ink)}
 .done .row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:6px}
+
+/* email my results */
+.res{width:100%;margin-top:8px;padding:16px;border:1px solid var(--rule-l);border-radius:var(--r);background:#F6F4FF;display:flex;flex-direction:column;gap:10px}
+.res label{font-weight:700;color:var(--ink);font-size:16px}
+.res .frow{display:flex;gap:8px;flex-wrap:wrap}
+.res input[type=email]{flex:1 1 180px;min-width:0;font:500 16px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--rule-l);border-radius:var(--r);padding:0 12px;min-height:46px;color-scheme:light}
+.res input[type=email]:focus{border-color:var(--violet);outline:none}
+.res .btn{min-height:46px;padding:0 18px;font-size:15px}
+.res .consent{font-size:13px;color:var(--ink-2)}
+.res .msg{font-size:14px;min-height:0;color:var(--ink)}
+.res .msg:empty{display:none}
 
 /* plan builder */
 .quiz{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--rule-l);border-radius:10px;padding:24px 22px 26px;box-shadow:0 40px 80px -50px rgba(13,21,48,.5)}
@@ -269,7 +280,7 @@ footer nav a:hover{color:#fff}
         <p class="fine">Takes one minute. No card needed to see your plan.</p>
       </div>
       <div class="hero-shot">
-        <div class="phone"><img src="shot-sim-arrive.jpg" alt="Reps surgery sim: step 1 of 8, you arrive 30 minutes before the first case. What do you do first?" width="585" height="1266"></div>
+        <div class="phone"><video id="hero-vid" src="hero-case.mp4" poster="hero-case-poster.jpg" width="390" height="844" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the Reps surgery sim: a hip fracture nail case, answered step by step, with the X-ray changing as the case moves on."></video></div>
       </div>
     </div>
   </section>
@@ -313,6 +324,14 @@ footer nav a:hover{color:#fff}
         <div class="done" id="sim-done" hidden>
           <h4 id="done-h"></h4>
           <p id="done-p"></p>
+          <form class="res" id="res-sim" novalidate>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+            <label for="res-sim-email">Want the full breakdown?</label>
+            <p class="consent" style="font-size:15px">We'll email your score, the right call at each step and why it matters.</p>
+            <div class="frow"><input id="res-sim-email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn go" type="submit">Email me my breakdown</button></div>
+            <p class="consent">We'll email your results and occasional training tips. Unsubscribe any time.</p>
+            <p class="msg" role="status"></p>
+          </form>
           <div class="row"><a class="btn go" href="#plan">Build my plan <span class="arr">&rarr;</span></a><button class="again" id="again" type="button">Run it again</button></div>
         </div>
       </div>
@@ -454,6 +473,7 @@ footer nav a:hover{color:#fff}
 <script>
 (function(){
   var track=function(){};
+  var hv=document.getElementById('hero-vid'); if(hv && window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches){ hv.removeAttribute('autoplay'); hv.pause(); hv.controls=true; }
   var $=function(id){return document.getElementById(id)};
   // Case demo: three steps taken from the app's knee scope sim (arrive, one product call, wrap-up).
   var STEPS=[
@@ -503,6 +523,23 @@ footer nav a:hover{color:#fff}
   });
   $('again').addEventListener('click',function(){ si=0; mins=0; score=0; setClock(); drawStep(); });
 
+  // Email my results: optional. The score and the plan always show without an email.
+  // Saves the address as a lead and logs a signup event with what to send (score or plan answers), tied by visitor id.
+  var resEmail=null;
+  function wireRes(form,labelFn,okFn){
+    var inp=form.querySelector('input[type=email]'), msg=form.querySelector('.msg');
+    form.addEventListener('submit',function(e){ e.preventDefault();
+      if(form.querySelector('[name=website]').value) return;
+      var m=inp.value.trim();
+      if(!EM.test(m)){ msg.textContent='Enter an email address like you@example.com.'; inp.focus(); return; }
+      busy(form,true); msg.textContent='Saving…';
+      post('leads',{ kind:'waitlist', email:m.slice(0,254) }).then(function(){
+        resEmail=m; track('signup',labelFn()); okFn(m);
+      }).catch(function(){ msg.textContent='That didn’t save. Check your connection and try again.'; }).then(function(){ busy(form,false); }); });
+  }
+  function resDone(form,text){ form.innerHTML=''; var p=el('p','msg',text); p.setAttribute('role','status'); form.appendChild(p); }
+  wireRes($('res-sim'),function(){ return 'Results: sim '+score+'/'+STEPS.length; },function(m){ resDone($('res-sim'),'Got it. We’ll email your breakdown to '+m+' soon.'); });
+
   // Plan builder: four questions, then a 30-day plan written from the answers. Nothing is sent anywhere except one analytics event.
   var QS=[
     {k:'bg',q:'What is your background?',o:[['athlete','College or pro athlete'],['sales','Sales in another field'],['clinical','Clinical: nurse, tech, PT, trainer'],['student','Student or new grad'],['other','Something else']]},
@@ -541,6 +578,19 @@ footer nav a:hover{color:#fff}
     quiz.appendChild(el('span','mono','Built from your answers')); quiz.appendChild(dots(QS.length)); quiz.appendChild(el('h3',null,title)); quiz.appendChild(el('p','lead',open));
     var ol=el('ol','weeks'); w.forEach(function(x,i){ var li=el('li'); li.appendChild(el('b',null,'Week '+(i+1))); li.appendChild(document.createTextNode(x)); ol.appendChild(li); }); quiz.appendChild(ol);
     quiz.appendChild(el('p','small',pace+' Want feedback from someone who has done the job? Pro + Mentor adds two calls a month with an experienced ortho rep. This is a study plan. Reps does not promise a job.'));
+    var planLabel=function(){ return ('Results: plan '+ans.goal+' / '+ans.bg+' / '+(ans.spec||'any')+' / '+ans.time).slice(0,80); };
+    var rf=el('form','res'); rf.noValidate=true; rf.style.marginTop='18px';
+    if(resEmail){ resDone(rf,'We’ll add this plan to the email going to '+resEmail+'.'); track('signup',planLabel()); }
+    else {
+      var hp=el('input'); hp.type='text'; hp.name='website'; hp.tabIndex=-1; hp.autocomplete='off'; hp.setAttribute('aria-hidden','true'); hp.style.cssText='position:absolute;left:-9999px;width:1px;height:1px;opacity:0'; rf.appendChild(hp);
+      var lb=el('label',null,'Want to keep this plan?'); lb.htmlFor='res-plan-email'; rf.appendChild(lb);
+      var fr=el('div','frow'), ie=el('input'); ie.type='email'; ie.id='res-plan-email'; ie.autocomplete='email'; ie.placeholder='you@example.com'; ie.required=true; fr.appendChild(ie);
+      var sb=el('button','btn go','Email me my plan'); sb.type='submit'; fr.appendChild(sb); rf.appendChild(fr);
+      rf.appendChild(el('p','consent','We’ll email your plan and occasional training tips. Unsubscribe any time.'));
+      var pm=el('p','msg',''); pm.setAttribute('role','status'); rf.appendChild(pm);
+      wireRes(rf,planLabel,function(m){ resDone(rf,'Got it. We’ll email your plan to '+m+' soon.'); });
+    }
+    quiz.appendChild(rf);
     var row=el('div','row'), go=el('a','btn go','See plans '); go.href='#pricing'; var arr=el('span','arr','→'); go.appendChild(arr); row.appendChild(go);
     var redo=el('button','again','Change my answers'); redo.type='button'; redo.addEventListener('click',function(){ qi=0; ans={}; drawQuiz(); }); row.appendChild(redo); quiz.appendChild(row);
     track('cta_click','Plan built: '+ans.goal+' / '+ans.bg);
@@ -580,7 +630,7 @@ footer nav a:hover{color:#fff}
     if(a.getAttribute('href')==='#start') interest=label; });
 
   var EM=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  function busy(f,on){ var b=f.querySelector('button[type=submit]'); b.disabled=on; b.style.opacity=on?.6:''; }
+  function busy(f,on){ var b=f.querySelector('button[type=submit]'); if(!b) return; b.disabled=on; b.style.opacity=on?.6:''; }
   var dm=document.getElementById('dm'), dmm=document.getElementById('dm-msg');
   dm.addEventListener('submit',function(e){ e.preventDefault();
     if(dm.querySelector('[name=website]').value) return;
