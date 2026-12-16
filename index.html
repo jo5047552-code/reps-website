@@ -626,6 +626,8 @@ footer nav a:hover{color:#fff}
   track('pageview');
   var interest=null;
   // Engagement (added 2026-12-15): how far people get, so we can see where they leave. One event each, per visit.
+  // All sent as 'section_view' with a prefixed label: the events table only accepts pageview, cta_click, signup,
+  // demo_request and section_view, and rejects any other event name.
   var seen={};
   function once(ev,label){ var k=ev+'|'+label; if(seen[k]) return; seen[k]=1; track(ev,label); }
   if('IntersectionObserver' in window){
@@ -633,14 +635,14 @@ footer nav a:hover{color:#fff}
     ['sim','how','plan','pricing','teams','faq','start'].forEach(function(id){ var el=document.getElementById(id); if(el) io.observe(el); });
   }
   function depth(){ var h=document.documentElement, max=h.scrollHeight-window.innerHeight; if(max<=0) return;
-    var pct=(window.scrollY||h.scrollTop)/max*100; [25,50,75,100].forEach(function(t){ if(pct>=t-2) once('scroll',t+'%'); }); }
+    var pct=(window.scrollY||h.scrollTop)/max*100; [25,50,75,100].forEach(function(t){ if(pct>=t-2) once('section_view','scroll: '+t+'%'); }); }
   window.addEventListener('scroll',function(){ clearTimeout(depth.t); depth.t=setTimeout(depth,250); },{passive:true});
-  [15,45,120].forEach(function(sec){ setTimeout(function(){ if(document.visibilityState==='visible') once('time_on_page',sec+'s'); },sec*1000); });
+  [15,45,120].forEach(function(sec){ setTimeout(function(){ if(document.visibilityState==='visible') once('section_view','time: '+sec+'s'); },sec*1000); });
   var answers=0, planAns=0;
   document.addEventListener('click',function(e){
-    if(e.target.closest('#sim .opt')){ answers++; if(answers<=8) once('sim_step','answer '+answers); }
-    else if(e.target.closest('#quiz .opt')){ planAns++; if(planAns<=4) once('plan_step','answer '+planAns); }
-    var nav=e.target.closest('header a, nav a'); if(nav) once('nav_click',nav.textContent.replace(/\s+/g,' ').trim());
+    if(e.target.closest('#sim .opt')){ answers++; if(answers<=8) once('section_view','sim: answer '+answers); }
+    else if(e.target.closest('#quiz .opt')){ planAns++; if(planAns<=4) once('section_view','plan: answer '+planAns); }
+    var nav=e.target.closest('header a, nav a'); if(nav) once('section_view','nav: '+nav.textContent.replace(/\s+/g,' ').trim());
   },true); // capture: the quiz redraws itself on click, so read the target before it is removed
   document.addEventListener('click',function(e){ var a=e.target.closest('a.btn,a[data-track]'); if(!a) return;
     var label=a.textContent.replace(/\s+/g,' ').replace('→','').trim(); track('cta_click',label);
