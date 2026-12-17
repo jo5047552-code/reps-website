@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>REPS | Check a certificate</title>
+<meta name="description" content="Check that a REPS certificate of completion is real. Enter the certificate ID.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1433">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--navy:#0B1433;--rule-d:#25315F;--on-d:#F3F4FB;--on-d-2:#AEB8DE;--amber:#FFB020;--violet-lt:#A99CFF;--ok:#4ADE80;--bad:#FF8A8A;
+  --cta:linear-gradient(100deg,#5B3CF5 0%,#8F35E8 60%,#D02A7A 100%);
+  --body:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:start center;background:var(--navy);color:var(--on-d);font:400 17px/1.55 var(--body);padding:40px 20px}
+main{max-width:680px;width:100%;border-top:2px solid var(--on-d);padding-top:28px}
+.mono{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin:0 0 16px}
+h1{font:800 44px/.95 var(--body);font-stretch:72%;text-transform:uppercase;margin:0 0 20px}
+h2{font:700 20px/1.2 var(--body);margin:0 0 12px;color:var(--on-d)}
+p{margin:0 0 16px;color:var(--on-d-2)}
+a{color:var(--violet-lt)}
+label{display:block;font:600 14px var(--body);margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+input{flex:1 1 240px;min-width:0;min-height:52px;padding:0 14px;border-radius:4px;border:1px solid var(--rule-d);background:#101A40;color:var(--on-d);font:500 17px var(--mono);text-transform:uppercase}
+button{min-height:52px;padding:0 22px;border:0;border-radius:4px;background:var(--cta);color:#fff;font:700 16px var(--body);cursor:pointer}
+button[disabled]{opacity:.6;cursor:default}
+:focus-visible{outline:2px solid var(--violet-lt);outline-offset:3px}
+.res{border:1px solid var(--rule-d);border-radius:6px;padding:20px;margin:0 0 20px}
+.res.ok{border-color:var(--ok)} .res.bad{border-color:var(--bad)}
+.res .tag{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+.res.ok .tag{color:var(--ok)} .res.bad .tag{color:var(--bad)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+dt{color:var(--on-d-2)} dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.fine{font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <p class="mono">REPS · Certificates</p>
+  <h1>Check a certificate</h1>
+  <p>Every REPS certificate of completion has an ID printed on it. Enter the ID to check that the certificate is real.</p>
+  <form id="f" novalidate>
+    <label for="id">Certificate ID</label>
+    <div class="row">
+      <input id="id" name="id" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="REPS-TR-XXXXXXXX" maxlength="24">
+      <button type="submit" id="go">Check</button>
+    </div>
+  </form>
+  <div id="out" aria-live="polite"></div>
+  <p class="fine">A REPS certificate of completion shows that the person finished REPS training. It is not a license, a professional certification or an employer endorsement.</p>
+  <p class="fine"><a href="/">About REPS</a> · Questions: <a href="mailto:support@repsortho.com">support@repsortho.com</a></p>
+</main>
+<script>
+(function(){
+  var SB='https://qycjdtxvsustueviqmkn.supabase.co',KEY='sb_publishable_hOu-unn5e50VF3LEh-XyZw_Xz8ChoJO';
+  var f=document.getElementById('f'),inp=document.getElementById('id'),go=document.getElementById('go'),out=document.getElementById('out');
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function norm(v){return String(v||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,24)}
+  function box(cls,tag,html){out.innerHTML='<div class="res '+cls+'"><p class="tag">'+tag+'</p>'+html+'</div>'}
+  function date(iso){try{return new Date(iso).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}catch(e){return ''}}
+  function check(id){
+    if(!/^REPS-[A-Z]{2}-[A-Z0-9]{8}$/.test(id)){box('bad','Check the ID','<p>A certificate ID looks like REPS-TR-XXXXXXXX. Check for a missing letter or number.</p>');return}
+    go.disabled=true;go.textContent='Checking…';
+    fetch(SB+'/rest/v1/rpc/verify_certificate',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:id})})
+      .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
+      .then(function(d){
+        if(d&&d.id)box('ok','Real certificate','<h2>'+esc(d.title)+'</h2><dl><dt>Awarded to</dt><dd>'+esc(d.name)+'</dd><dt>Date completed</dt><dd>'+esc(date(d.issued_at))+'</dd><dt>Certificate ID</dt><dd>'+esc(d.id)+'</dd></dl>');
+        else box('bad','Not found','<p>We have no certificate with the ID '+esc(id)+'. Check the ID and try again.</p>');
+      })
+      .catch(function(){box('bad','Could not check','<p>Something went wrong on our side. Try again in a minute.</p>')})
+      .then(function(){go.disabled=false;go.textContent='Check'});
+  }
+  f.addEventListener('submit',function(e){e.preventDefault();var id=norm(inp.value);inp.value=id;if(id)check(id);else inp.focus()});
+  var q=norm(new URLSearchParams(location.search).get('id'));
+  if(q){inp.value=q;check(q)}
+})();
+</script>
+</body>
+</html>
