@@ -5,9 +5,8 @@
    https://app.repsortho.com/#unlock=<CODE> (see pwa/README.md in the private reps-app repo).
    thanks.html stays as a fallback page. */
 var REPS_PAY = {
-  proYearly:  'https://buy.stripe.com/fZu6oGcFm86qeDeanq3Je05',   // Pro, $349 / year
-  proMonthly: 'https://buy.stripe.com/00w9AScFm4Ue9iU1QU3Je04',   // Pro, $50 / month
-  mentor:     'https://buy.stripe.com/8x25kCcFm5Yi66I8fi3Je06',   // Pro + Mentor, $125 / month
+  proMonthly: 'https://buy.stripe.com/00w9AScFm4Ue9iU1QU3Je04',   // Training, $50 / month (the yearly plan was dropped 2026-12-17)
+  mentor:     'https://buy.stripe.com/8x25kCcFm5Yi66I8fi3Je06',   // Mentor + Training, $125 / month
   portal:     'https://billing.stripe.com/p/login/bJeeVc6gYbiCfHigLO3Je00'    // Stripe customer portal login link (manage or cancel a plan)
 };
 
@@ -19,12 +18,7 @@ var REPS_PAY = {
     if(live(url)){ el.href = url; el.removeAttribute('target'); el.dataset.checkout = 'stripe'; }
     else { el.href = '#start'; delete el.dataset.checkout; }
   }
-  var pro = document.getElementById('pro-cta');
-  var by = document.getElementById('bill-y'), bm = document.getElementById('bill-m');
-  function syncPro(monthly){ wire(pro, monthly ? REPS_PAY.proMonthly : REPS_PAY.proYearly); }
-  if(by) by.addEventListener('click', function(){ syncPro(false); });
-  if(bm) bm.addEventListener('click', function(){ syncPro(true); });
-  syncPro(bm && bm.getAttribute('aria-pressed') === 'true');
+  wire(document.getElementById('pro-cta'), REPS_PAY.proMonthly);
   wire(document.getElementById('mentor-cta'), REPS_PAY.mentor);
 
   var manage = document.getElementById('manage-plan');
