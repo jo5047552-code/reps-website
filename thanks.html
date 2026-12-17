@@ -41,7 +41,7 @@ a{color:var(--violet-lt)}
 <script>
 (function(){
   var k=new URLSearchParams(location.search).get('plan');
-  var names={'pro-yearly':'Pro, yearly','pro-monthly':'Pro, monthly','mentor':'Pro + Mentor'};
+  var names={'pro-yearly':'Training, yearly','pro-monthly':'Training','mentor':'Mentor + Training'};
   if(names[k]) document.getElementById('plan').textContent='Payment received · '+names[k];
   if(k==='mentor') document.getElementById('mentor-step').hidden=false;
 })();

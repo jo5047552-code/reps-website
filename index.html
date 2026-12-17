@@ -374,28 +374,25 @@ footer nav a:hover{color:#fff}
       <div class="sec-h center">
         <p class="eyebrow">Pricing</p>
         <h2 class="cond">Pick a plan. Cancel any time.</h2>
-        <div class="bill" role="group" aria-label="Billing period for Pro">
-          <button type="button" id="bill-y" aria-pressed="true">Yearly <em>&minus;42%</em></button>
-          <button type="button" id="bill-m" aria-pressed="false">Monthly</button>
-        </div>
+        <p>Train in the app on your own, or with someone who has done the job.</p>
       </div>
       <div class="plans">
         <div class="plan pick">
-          <p class="tag">Most people start here</p>
-          <h3>Pro</h3>
-          <div class="price"><b id="pro-price">$29</b><span id="pro-per">/ month, billed yearly</span></div>
-          <p class="note" id="pro-note">$349 billed once a year. Saves 42% vs $50 monthly.</p>
-          <ul><li>All 12 core modules</li><li>All 18 surgery sims</li><li>Specialty add-ons as they ship</li><li>Career and interview tools</li></ul>
-          <a class="btn go" href="#start" id="pro-cta">Get Pro yearly</a>
+          <p class="tag">Recommended</p>
+          <h3>Mentor + Training</h3>
+          <div class="price"><b>$125</b><span>/ month</span></div>
+          <p class="note">The full app, plus a rep in your corner.</p>
+          <ul><li>Everything in Training</li><li>Two 30-min calls a month with an experienced ortho rep</li><li>Résumé, interview and mock case prep</li></ul>
+          <a class="btn go" href="#start" id="mentor-cta">Get Mentor + Training</a>
           <p class="risk">Cancel any time. You keep access to the end of your paid period.</p>
         </div>
         <div class="plan">
-          <p class="tag">With a mentor</p>
-          <h3>Pro + Mentor</h3>
-          <div class="price"><b>$125</b><span>/ month</span></div>
-          <p class="note">Pro, plus a rep in your corner.</p>
-          <ul><li>Everything in Pro</li><li>Two 30-min calls a month with an experienced ortho rep</li><li>Résumé, interview and mock case prep</li></ul>
-          <a class="btn line" href="#start" id="mentor-cta">Get a mentor</a>
+          <p class="tag">Self-guided</p>
+          <h3>Training</h3>
+          <div class="price"><b>$50</b><span>/ month</span></div>
+          <p class="note">Learn at your own pace.</p>
+          <ul><li>All 12 core modules</li><li>All 18 surgery sims</li><li>Specialty add-ons as they ship</li><li>Career and interview tools</li></ul>
+          <a class="btn line" href="#start" id="pro-cta">Get Training</a>
           <p class="risk">Cancel any time. You keep access to the end of your paid period.</p>
         </div>
         <div class="plan">
@@ -403,7 +400,7 @@ footer nav a:hover{color:#fff}
           <h3>Teams</h3>
           <div class="price"><b>$49</b><span>per rep / mo, billed yearly</span></div>
           <p class="note">5 seat minimum. About $39 at 25+ seats.</p>
-          <ul><li>Everything in Pro for every rep</li><li>Learning paths for new hires</li><li>Custom modules on your products</li></ul>
+          <ul><li>Everything in Training for every rep</li><li>Learning paths for new hires</li><li>Custom modules on your products</li></ul>
           <a class="btn line" href="#teams">Book a demo</a>
         </div>
       </div>
@@ -439,8 +436,8 @@ footer nav a:hover{color:#fff}
         <details><summary>How do I get into medical device sales with no experience?</summary><p>Learn the language of the OR, practice real case situations and prepare for a long interview process. Reps covers all three, and you don't need a medical background to start. It can't promise you a job. It makes you ready for the chance when it comes.</p></details>
         <details><summary>Is there a free trial?</summary><p>No. Reps is paid only for individuals. You can run a case on this page and build your plan before you pay anything. Every plan can be cancelled any time, and you keep access until the end of the period you paid for.</p></details>
         <details><summary>Which specialties are covered?</summary><p>Everyone starts with the same core track: OR etiquette, compliance, anatomy, instruments, selling skills and the job hunt. Sports medicine (10 surgery cases), trauma (4 fracture cases) and total joint (4 joint replacement cases) are live. Spine is next.</p></details>
-        <details><summary>Can I cancel Pro?</summary><p>Yes. Pro is a subscription, monthly or yearly, and you can cancel any time. You keep access until the end of the period you paid for.<a id="manage-plan" href="#" hidden> Manage or cancel your plan.</a></p></details>
-        <details><summary>What do I get with a mentor?</summary><p>Pro + Mentor gives you two 30-minute calls a month with an experienced ortho rep. Use them for your résumé, interview prep or mock case coverage, so you can practice a case with someone who has done the job.</p></details>
+        <details><summary>Can I cancel?</summary><p>Yes. Both plans are monthly subscriptions, and you can cancel any time. You keep access until the end of the period you paid for.<a id="manage-plan" href="#" hidden> Manage or cancel your plan.</a></p></details>
+        <details><summary>What do I get with a mentor?</summary><p>Mentor + Training gives you two 30-minute calls a month with an experienced ortho rep. Use them for your résumé, interview prep or mock case coverage, so you can practice a case with someone who has done the job.</p></details>
         <details><summary>How does Reps for Teams work?</summary><p>Managers assign learning paths to new hires and add modules on their own products. Teams start at 5 seats, and one team can pilot it free for 30 days. Book a demo and we'll walk you through it.</p></details>
         <details><summary>Is Reps affiliated with a device company?</summary><p>No. Reps is independent. It is not affiliated with or endorsed by any device manufacturer.</p></details>
       </div>
@@ -577,7 +574,7 @@ footer nav a:hover{color:#fff}
     var pace={10:'At 10 minutes a day, expect this to stretch closer to six weeks.',20:'At 20 minutes a day, this fits in 30 days.',45:'At 45 minutes a day, you’ll have time to repeat the cases you miss.'}[ans.time];
     quiz.appendChild(el('span','mono','Built from your answers')); quiz.appendChild(dots(QS.length)); quiz.appendChild(el('h3',null,title)); quiz.appendChild(el('p','lead',open));
     var ol=el('ol','weeks'); w.forEach(function(x,i){ var li=el('li'); li.appendChild(el('b',null,'Week '+(i+1))); li.appendChild(document.createTextNode(x)); ol.appendChild(li); }); quiz.appendChild(ol);
-    quiz.appendChild(el('p','small',pace+' Want feedback from someone who has done the job? Pro + Mentor adds two calls a month with an experienced ortho rep. This is a study plan. Reps does not promise a job.'));
+    quiz.appendChild(el('p','small',pace+' Want feedback from someone who has done the job? Mentor + Training adds two calls a month with an experienced ortho rep. This is a study plan. Reps does not promise a job.'));
     var planLabel=function(){ return ('Results: plan '+ans.goal+' / '+ans.bg+' / '+(ans.spec||'any')+' / '+ans.time).slice(0,80); };
     var rf=el('form','res'); rf.noValidate=true; rf.style.marginTop='18px';
     if(resEmail){ resDone(rf,'We’ll add this plan to the email going to '+resEmail+'.'); track('signup',planLabel()); }
@@ -597,15 +594,6 @@ footer nav a:hover{color:#fff}
   }
   drawQuiz();
 
-  var by=document.getElementById('bill-y'), bm=document.getElementById('bill-m');
-  function bill(y){
-    by.setAttribute('aria-pressed',y); bm.setAttribute('aria-pressed',!y);
-    document.getElementById('pro-price').textContent=y?'$29':'$50';
-    document.getElementById('pro-per').textContent=y?'/ month, billed yearly':'/ month';
-    document.getElementById('pro-note').textContent=y?'$349 billed once a year. Saves 42% vs $50 monthly.':'Cancel any time. Yearly is $29 a month ($349 billed yearly).';
-    document.getElementById('pro-cta').textContent=y?'Get Pro yearly':'Get Pro monthly';
-  }
-  by.addEventListener('click',function(){bill(true)}); bm.addEventListener('click',function(){bill(false)});
 
   // Leads and analytics go to the REPS Supabase project. The publishable key is meant to be public:
   // the database only lets this key INSERT into leads and events, never read them.

@@ -59,3 +59,5 @@ When the app gets real accounts, replace this with a Stripe webhook that unlocks
 ## Price change 2026-12-07
 
 Pro went from $29/mo and $199/yr to $50/mo and $349/yr and Pro + Mentor from $99/mo to $125/mo (monthly only). Stripe prices can't be edited, so new prices and Payment Links were made. Existing subscribers stay on the price they signed up at. The old Payment Links are deactivated in Stripe, and their ids stay in the app's webhook map so renewals keep working.
+
+> **2026-12-17:** plans are now **Training** ($50/month) and **Mentor + Training** ($125/month). The yearly plan was dropped from the site; its Payment Link should be deactivated in Stripe. Older notes below may still say Pro / Pro + Mentor / yearly.
